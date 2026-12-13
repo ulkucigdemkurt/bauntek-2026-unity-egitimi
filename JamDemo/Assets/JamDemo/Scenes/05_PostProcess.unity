@@ -291,9 +291,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JamDemo.Runtime::JamDemo.PlayerMover
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  jumpAction: {fileID: 0}
   speed: 6
   gravity: -20
   turnSpeed: 15
+  jumpHeight: 1.5
+  createGroundIfMissing: 1
+  autoGroundSize: 50
 --- !u!143 &173890150
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1110,7 +1114,7 @@ Camera:
   m_ShutterSpeed: 0.005
   m_Aperture: 16
   m_FocusDistance: 10
-  m_FocalLength: 50
+  m_FocalLength: 25.734083
   m_BladeCount: 5
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
@@ -1378,9 +1382,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: JamDemo.Runtime::JamDemo.HintOverlay
   title: "05 \xB7 Post-Process (Volume)"
-  hints: "WASD: hareket (mavi alana gir)\n1 Bloom   2 Vignette   3 Color Adjustments\n4
-    Tonemapping   5 Film Grain   6 Chromatic Aberration\n0: Global Volume a\xE7/kapa\nH:
-    hasar (vignette darbesi)\nESC: men\xFC"
+  hints: "WASD: hareket (mavi alana gir)\n1 Bloom   2 Vignette   3 Color Adjustments\n4 Tonemapping   5 Film Grain   6 Chromatic Aberration\n0: Global Volume a\xE7/kapa\nH: hasar (vignette darbesi)\nESC: men\xFC"
   status: 
   styleSheet: {fileID: 7433441132597879392, guid: 9194911ce560acd46b7fc79eb9d46b16, type: 3}
 --- !u!114 &1223734989
@@ -2705,7 +2707,7 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1969691565}
   m_Enabled: 1
-  serializedVersion: 12
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.96, b: 0.9, a: 1}
   m_Intensity: 1.2
@@ -2757,7 +2759,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1

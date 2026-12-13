@@ -1,0 +1,181 @@
+﻿using UnityEngine;
+
+
+/// <summary>
+
+/// Objeyi başlangıç konumunun etrafında sağa-sola gidip getirir.
+
+/// Değerler Inspector'dan değiştirilebilir.
+
+/// </summary>
+
+public class Patrol : MonoBehaviour
+
+{
+
+    [Header("Mesafe (başlangıç noktasına göre)")]
+
+    [Tooltip("Sola ne kadar gideceği (birim).")]
+
+    [SerializeField, Min(0f)] private float leftDistance = 2f;
+
+
+    [Tooltip("Sağa ne kadar gideceği (birim).")]
+
+    [SerializeField, Min(0f)] private float rightDistance = 2f;
+
+
+    [Header("Hareket")]
+
+    [Tooltip("Hareket hızı (birim/saniye).")]
+
+    [SerializeField, Min(0.01f)] private float speed = 2f;
+
+
+    [Header("Zıplama")]
+
+    [Tooltip("Zıplama yüksekliği (birim).")]
+
+    [SerializeField, Min(0f)] private float jumpHeight = 2f;
+
+
+    [Tooltip("Yerçekimi kuvveti (birim/saniye^2).")]
+
+    [SerializeField, Min(0f)] private float gravity = 20f;
+
+
+    [Tooltip("İşaretliyse objenin kendi sağ yönünü kullanır, değilse dünya X eksenini.")]
+
+    [SerializeField] private bool useLocalRight = false;
+
+
+    private Vector3 startPosition;
+
+    private Vector3 targetPosition;
+
+    private Vector3 direction;
+
+    private float offset;      // başlangıca göre şu anki konum (- sol, + sağ)
+
+    private int moveSign = 1;  // 1: sağa, -1: sola
+
+
+    private float verticalVelocity;
+
+
+    private void Start()
+    {
+
+        startPosition = transform.position;
+
+        targetPosition = startPosition + Vector3.right * rightDistance;
+
+        direction = useLocalRight ? transform.right : Vector3.right;
+
+    }
+
+
+    private void Update()
+
+    {
+
+        Vector3 position = Vector3.MoveTowards(
+
+            transform.position,
+
+            targetPosition,
+
+            speed * Time.deltaTime);
+
+
+        if (Input.GetKeyDown(KeyCode.Space) && IsGrounded())
+
+        {
+
+            verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight);
+
+        }
+
+
+        verticalVelocity -= gravity * Time.deltaTime;
+
+        position.y += verticalVelocity * Time.deltaTime;
+
+
+        if (position.y <= startPosition.y)
+
+        {
+
+            position.y = startPosition.y;
+
+            verticalVelocity = 0f;
+
+        }
+
+
+        transform.position = position;
+
+
+        if (transform.position == targetPosition)
+
+        {
+
+            if (targetPosition.x > startPosition.x)
+
+            {
+
+                targetPosition = startPosition - Vector3.right * leftDistance;
+
+            }
+
+            else
+
+            {
+
+                targetPosition = startPosition + Vector3.right * rightDistance;
+
+            }
+
+        }
+
+    }
+
+
+    // Sahne görünümünde hareket aralığını çizer.
+
+    private void OnDrawGizmosSelected()
+
+    {
+
+        Vector3 origin = Application.isPlaying ? startPosition : transform.position;
+
+        Vector3 dir = Application.isPlaying ? direction
+
+              : (useLocalRight ? transform.right : Vector3.right);
+
+
+        Vector3 left = origin - dir * leftDistance;
+
+        Vector3 right = origin + dir * rightDistance;
+
+
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawLine(left, right);
+
+        Gizmos.DrawWireSphere(left, 0.15f);
+
+        Gizmos.DrawWireSphere(right, 0.15f);
+
+    }
+
+
+    private bool IsGrounded()
+
+    {
+
+        return transform.position.y <= startPosition.y + 0.01f;
+
+    }
+
+}

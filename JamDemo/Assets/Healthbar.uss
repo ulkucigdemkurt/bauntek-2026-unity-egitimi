@@ -1,0 +1,10 @@
+:root {
+}
+
+.healthbar {
+    background-color: rgb(0, 0, 0);
+}
+
+.healthfill {
+    background-color: rgb(255, 0, 0);
+}

@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Healthbar.uss?fileID=7433441132597879392&amp;guid=9b01fefbfa717124a958d0d07d9140bd&amp;type=3#Healthbar"/>
+    <ui:VisualElement name="Healthbar" class="healthbar" style="flex-grow: 0; width: 240px; height: 60px;">
+        <ui:VisualElement name="Healthfill" class="healthfill" style="flex-grow: 1; width: 240px; height: 60px; transition-duration: 0.3s;"/>
+    </ui:VisualElement>
+</ui:UXML>
