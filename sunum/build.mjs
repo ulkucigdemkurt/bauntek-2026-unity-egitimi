@@ -71,7 +71,7 @@ const DEMO_TITLE = {
   'Beş yaygın shader deseni': { names: ['04_shader_hepsi.jpg'] },
   'Sequence: küçük bir koreografi': { names: ['03_dotween_sandik.jpg'] },
   'Demo: aynı fikir, iki üretim yolu': { names: ['flip_dissolve.png'] },
-  // bonus demolar
+  // canlı yapım demoları
   'Küpü döndür, doğru anda sesi çal': { names: ['07_animasyon_cekic.png'] },
   "UI Builder'da kayan can barı": { names: ['02_ui_hud.png'] },
   'DOTween ile vuruş hissi': { names: ['flip_juice_toplama.jpg'] },

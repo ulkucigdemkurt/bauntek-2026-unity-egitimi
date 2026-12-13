@@ -22,7 +22,6 @@ süre: 2
 - Codex uygulama, görsel inceleme ve ikinci görüş sağlar.
 - Masaüstü wrapper; sohbeti, dosyaları, terminali ve agent'ları birleştirir.
 - Skill tekrar eden işi paketler. Hook kritik kuralı otomatik kontrol eder.
-- Playable-ads iş bilgisini, imagegen görsel üretimini, orkestratör ise görev dağıtımını paketler.
 - MCP, Blender gibi araçlarla tanımlı işlemler kurar.
 - Araçlar önerir ve uygular. Yetki ile son onay insanda kalır.
 
@@ -166,17 +165,17 @@ Her bilgiyi aynı yere yazmayın. Yol bilgisi proje değişince eskiyebilir. Gen
 tür: anlatım
 süre: 2
 
-- Otonom koşu, uzun işi önceden yazılmış sınırlarla ilerletir.
-- Küçük commit'ler geri dönüşü kolaylaştırır. Ana dala birleşme otomatik olmaz.
-- Hook ve mekanik kapılar kritik kuralları işlem anında denetler.
-- Tekrarlanan hata sürerse sistem durumu açıkça bildirir.
-- Blender MCP, sahneyi okuyabilir ve basit işlemleri uygulayabilir.
-- Ölçek, topoloji, lisans ve görsel sonuç insan tarafından kontrol edilir.
+- AI uzun bir işi tek başına yapabilir. Ama yalnız önceden yazdığın kuralların içinde kalır.
+- İşi küçük adımlarla kaydeder. Kötü adımı geri almak kolay olur.
+- Projenin ana sürümüne, sen onaylamadan hiçbir şey girmez.
+- Önemli bir kuralı bozmaya çalışırsa otomatik kontrol onu durdurur.
+- Aynı yerde tekrar tekrar takılırsa durur ve bunu açıkça söyler.
+- Blender'a bağlanınca sahneyi okur, basit işlemler yapar. Ölçüyü, model yapısını, lisansı ve görünüşü yine sen kontrol edersin.
 
 **Terimler**
-- **otonom koşu** — kullanıcı başında değilken belirlenmiş sınırlarla ilerleyen çalışma.
-- **mekanik kapı** — kritik kuralı otomatik denetleyen kontrol.
-- **commit** — çalışan bir değişiklik noktasını Git geçmişine kaydetme.
+- **commit** — işin o anki halini Git'e kaydetmek. İstersen sonra o noktaya dönersin.
+- **hook** — belirli bir olayda kendiliğinden çalışan kontrol. Kural bozulursa işi durdurur.
+- **MCP** — AI'ı Blender gibi bir programa bağlayan köprü. AI sahneyi okur, komut gönderir.
 
 **Konuşmacı notu:**
 Otonom çalışma sınırsız yetki değildir. Otomasyon geri alınabilir adımlarla ilerler. Blender bağlantısı üretimi hızlandırabilir. Son görsel karar yine insandadır.
@@ -186,31 +185,32 @@ Otonom çalışma sınırsız yetki değildir. Otomasyon geri alınabilir adıml
 tür: kontrol-listesi
 süre: 2
 
-- Önce sürümü ve soruyu netleştir.
-- Birincil kaynağı seç. Kritik iddiayı ikinci kaynakla karşılaştır.
-- Her önemli iddiaya kaynak ve tarih ekle.
-- Doğrulanan bilgiyi çıkarımdan ayır. Bilinmeyeni açıkça yaz.
-- Önemli kararları daha sonra bağımsız araştırmacıyla yeniden incele.
-- Kalıcı bulguyu kütüphaneye, dosya yerini proje haritasına yaz.
+- Ne sorduğunu ve hangi sürümü kullandığını yaz. Örnek: "Unity 6'da şunu nasıl yaparım?" AI eski sürümü anlatabilir.
+- Resmi kaynağa güven: dokümantasyon, değişiklik listesi. Önemli bir bilgiyi ikinci bir kaynakla da kontrol et.
+- Önemli her bilginin nereden ve ne zaman alındığını not et.
+- Kontrol ettiklerinle tahminleri ayır. Hâlâ bilmediklerini de yaz.
+- Büyük bir karardan önce başka biri ya da yeni bir AI oturumu baştan baksın. İlk cevabı görmemiş olsun.
+- Öğrendiğini bir not dosyasına yaz. Dosyaların proje içinde nerede durduğunu da not et.
 
 **Terimler**
-- **birincil kaynak** — ürünün kodu, resmi belgesi veya doğrudan kaydı.
-- **soğuk inceleme** — eski kararı görmeden yapılan bağımsız yeniden araştırma.
+- **resmi kaynak** — aracı yapanların kendi yazdığı doküman, kod ya da değişiklik listesi.
+- **bağımsız kontrol** — ilk cevabı görmeyen birinin aynı soruyu baştan incelemesi.
 
 **Konuşmacı notu:**
 Araştırmacının işi emin görünmek değildir. Kaynak taşımak ve boşluğu göstermek daha değerlidir. Dış araçlar hızla değişebilir. Önemli kararları zaman geçince yeniden kontrol ederiz.
 
 ---
-## Ek: Araştırma kararını yeniden açmak
+## Ek: Verdiğin kararı sonra yeniden kontrol etmek
 tür: anlatım
 süre: 1
 ek: evet
 
-- Önemli kabul veya ret kararını tarihli kaydet.
-- Gerekçeyi, kanıtı ve reddedilen yolu birlikte sakla.
-- Daha sonra eski hükmü görmeyen araştırmacı görevlendir.
-- İki sonucu yan yana karşılaştır.
-- Değişen sürüm, lisans veya kullanım şartını yeniden doğrula.
+- Örnek: jam oyunun için bir fizik kütüphanesi seçtin. Seçimi yazıya dök.
+- Nota tarihi yaz. Neden seçtiğini ve hangi resmi kaynağa baktığını yaz.
+- Elediğin kütüphaneleri ve neden elediğini de yaz.
+- Aylar sonra aynı soruyu bağımsız kontrole ver: başka biri ya da yeni bir AI oturumu. Eski notunu görmesin.
+- İki cevabı yan yana koy. Aynıysa karar sağlam. Farklıysa nedenini bul.
+- Kütüphanenin sürümü, lisansı veya kullanım şartları değiştiyse kararı baştan kontrol et.
 
 **Konuşmacı notu:**
 Dış araçlar ve şartlar değişebilir. Eski kararı göstermek araştırmacıyı ona bağlayabilir. Bağımsız inceleme bu etkiyi azaltır. Son kararı yine insan verir.
@@ -220,7 +220,8 @@ Dış araçlar ve şartlar değişebilir. Eski kararı göstermek araştırmacı
 tür: vaka
 süre: 2
 
-- Claude işi böldü. Dört araştırma agent'ı bağımsız konuları inceledi.
+- Önce Emircan işi tanımladı. Sunum game jam dersindeki öğrenciler için hazırlanacaktı. Neyin içeride, neyin dışarıda kalacağını o belirledi. Kendi notlarını, araçlarını ve ekran görüntülerini başlangıç malzemesi olarak verdi.
+- Claude bu tanıma göre işi böldü. Dört araştırma agent'ı bağımsız konuları inceledi.
 - Araştırmacılar bulgularını kaynaklarıyla ayrı dosyalara yazdı.
 - Codex Türkçe metni hazırladı. Claude üretim akışını yönetti.
 - Büyük yazım işi doğal bölümlere ayrıldı ve paralel yürütüldü.
@@ -235,15 +236,15 @@ Bu sunum anlattığı yöntemi kendi üretiminde kullandı. Bağımsız araştı
 tür: kontrol-listesi
 süre: 2
 
-- Araştırmacı, uygulayıcı ve reviewer rolleriyle başla.
-- Tek dosyada amacı, sınırları ve “bitti” tanımını yaz.
-- İlgili dosyayı ver. Bütün projeyi bağlama taşıma.
-- İşi yapan ile kontrol edeni ayır. “Bitti” yerine kanıt iste.
-- Tek kritik riski hook ile denetle.
-- AI ucuz testleri koşsun. Oyunu insan oynayıp son kararı versin.
+- Üç rolle başla. Araştırmacı bilgi toplar. Uygulayıcı işi yapar. Doğrulayıcı sonucu kontrol eder.
+- Tek bir dosyaya şunları yaz: işin amacı, dokunulmayacak yerler, “bitti” demek için gerekenler.
+- AI'a yalnız o işle ilgili dosyayı ver. Bütün projeyi yükleme.
+- İşi yapan, işi kontrol etmesin. “Bitti” sözüne değil, kanıta bak: test sonucu ya da ekran görüntüsü.
+- En kritik tek kural için hook kur. Örnek: AI sahne dosyasını elle değiştiremesin.
+- AI hızlı testleri çalıştırsın. Oyunu sen oyna, son kararı sen ver.
 
 **Terimler**
-- **reviewer** — uygulayıcının çıktısını bağımsız gözle inceleyen kontrol rolü.
+- **doğrulayıcı** — işi yapmamış olan, sonucu baştan kontrol eden rol. AI ya da insan olabilir.
 
 **Konuşmacı notu:**
 Jam öncesinde büyük bir sistem kurmayın. Üç rol ve net görev notu yeterli. En değerli başlangıç açık bir “bitti” tanımıdır. Oynanış ve görsel kaliteyi insan sınar.
@@ -251,14 +252,12 @@ Jam öncesinde büyük bir sistem kurmayın. Üç rol ve net görev notu yeterli
 # SÖZLÜK
 
 - **agent** — hedef için araç kullanıp sonuç üreten yapay zekâ çalışanı.
-- **Blender MCP** — agent'ın canlı Blender sahnesindeki tanımlı araçları çağırmasını sağlayan bağlantı.
-- **effort** — modelin akıl yürütmeye ayırdığı kapasite ayarı.
-- **hook** — belirli bir olayda otomatik çalışan kontrol.
-- **kütüphane** — projeden bağımsız, kanıtlı bilgi kayıtları.
-- **mekanik kapı** — kritik kuralı otomatik denetleyen kontrol.
-- **otonom koşu** — kullanıcı başında değilken belirlenmiş sınırlarla ilerleyen çalışma.
+- **bağımsız kontrol** — ilk cevabı görmeyen birinin aynı soruyu baştan incelemesi.
+- **effort** — modelin yanıt öncesi akıl yürütmeye ayırdığı kapasite ayarı.
+- **hook** — belirli bir olayda kendiliğinden çalışan kontrol. Kural bozulursa işi durdurur.
+- **kütüphane** — projeden bağımsız, kanıtlı ve tek konulu bilgi kayıtları.
 - **proje haritası** — önemli bilginin yerini gösteren kısa dosya dizini.
+- **resmi kaynak** — aracı yapanların kendi yazdığı doküman, kod ya da değişiklik listesi.
 - **skill** — tekrar eden görev için paketlenmiş talimat ve kaynak kümesi.
-- **soğuk inceleme** — eski kararı görmeden yapılan bağımsız yeniden araştırma.
 - **token** — modelin metni işlerken kullandığı küçük metin birimi.
 - **wrapper** — farklı geliştirme araçlarını tek masaüstü akışında birleştiren uygulama.

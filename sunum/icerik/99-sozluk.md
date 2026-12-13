@@ -5,10 +5,9 @@
 - **Asset** — projedeki model, doku, ses, script veya prefab gibi dosya.
 - **Asset Store** — hazır asset ve araçların sunulduğu Unity mağazası.
 - **Audio Source** — Ses çalan Unity bileşeni.
-- **Batchmode** — Unity Editörü'nü kullanıcı etkileşimi beklemeden çalıştırma modu.
 - **Build** — projeden oyuncunun çalıştırabileceği oyun çıktısı üretme işlemi.
 - **Built-in** — Unity'nin eski yerleşik render pipeline'ı.
-- **C# event** — dinleyicilerin kodla abone olduğu olay mekanizması.
+- **C# event** — bir script "öldüm" gibi bir haber yayınlar. İlgilenen script'ler bunu kodla dinler.
 - **Cel shaded** — sert ışık bantları ve konturlarla çizgi film görünümü veren 3B stil.
 - **CLI** — programları yazılı komutlarla kullandığın arayüz.
 - **Collider** — bir nesnenin çarpışma sınırını tanımlayan component.
@@ -16,12 +15,11 @@
 - **Console** — Unity'nin log, uyarı ve hataları gösteren paneli.
 - **Core loop** — oyuncunun oyun boyunca tekrar ettiği ana eylem döngüsü.
 - **Cozy** — rahatlık ve sakinlik hissini öne çıkaran oyun yaklaşımı.
-- **EditMode test** — oyun çalışmadan editör ortamında yürütülen otomatik test.
 - **Event System** — hazır tıklama sistemi için sahnede bulunması gereken nesne.
 - **Event Trigger** — objede PointerClick gibi olaylara kodsuz fonksiyon bağlamayı sağlayan bileşen.
 - **Flat shading** — her yüzeyi tek normal yönüyle aydınlatan köşeli gölgeleme yöntemi.
 - **Game** — oyuncunun kameradan göreceği oyun görüntüsü.
-- **Game feel** — girdilerin oyuncuda oluşturduğu hareket, görüntü ve ses hissi.
+- **Game feel** — oyuncu tuşa bastığında hareket, görüntü ve sesle aldığı his.
 - **GameObject** — component'leri taşıyan temel sahne nesnesi.
 - **GetComponent** — GameObject üzerindeki belirli component'i bulan çağrı.
 - **Git çatışması** — aynı dosyadaki değişikliklerin otomatik birleşememesi.
@@ -38,7 +36,7 @@
 - **Instance** — bir prefab'dan sahneye yerleştirilmiş örnek.
 - **IPointerClickHandler** — tıklamayı kodla karşılamak için script'e eklenen, OnPointerClick ile kullanılan arayüz.
 - **Iteration** — dene, gözle, değiştir ve yeniden dene döngüsü.
-- **Juice** — mekaniği daha okunur ve tatmin edici yapan geri bildirim katmanları.
+- **Juice** — oyunu canlı hissettiren küçük geri bildirimler. Örnek: parçacık, ses, ekran sarsıntısı.
 - **Log** — işlem sırasında oluşan bilgi, uyarı ve hataların kaydı.
 - **Low poly** — az sayıda üçgen ve köşeli yüzeylerle kurulan 3B stil.
 - **MagicaVoxel** — voxel modelleri üretmek ve dışa aktarmak için kullanılan araç.
@@ -51,8 +49,8 @@
 - **Physics Raycaster** — hazır sistemle 3D objelere tıklamak için kameraya eklenen bileşen.
 - **Pixel art** — görüntüyü tek tek yerleştirilen piksellerle kuran görsel stil.
 - **Pixel Perfect Camera** — pikselleri sabit ölçekte ve keskin gösteren Unity kamera bileşeni.
-- **Pipeline** — bir işin girdiden sonuca kadar geçtiği üretim hattı.
-- **Pipeline paketi** — açık editörü yerel komutlarla kontrol eden `com.unity.pipeline` paketi.
+- **Pipeline** — asset'in üretilmesinden Unity'ye alınmasına, oyunda kullanılmasına ve build'e girmesine kadar giden adımlar.
+- **Pipeline paketi** — AI'ın açık Unity Editör'ünü komutlarla kontrol etmesini sağlayan paket (`com.unity.pipeline`).
 - **Placeholder** — son içerik hazır olana kadar kullanılan geçici asset.
 - **Play Mode** — oyunun Unity Editörü içinde çalıştırıldığı test durumu.
 - **Playtest** — oyunu oynatıp davranışı ve deneyimi gözlemleme.
@@ -83,7 +81,7 @@
 - **UnityEvent** — fonksiyon bağlantısını Inspector'dan kuran olay türü.
 - **URP** — Unity'nin genel amaçlı Universal Render Pipeline'ı.
 - **Vertex jitter** — mesh köşelerini düşük hassasiyetli konumlara kaydıran titreşim efekti.
-- **Vertical slice** — temel deneyimi baştan sona küçük ölçekte gösteren çalışır parça.
+- **Vertical slice** — oyunun temel oynanış, görsel, ses ve UI kalitesini küçük bir bölümde birlikte gösteren çalışır örnek.
 - **Visual Element** — UI Builder ve UI Toolkit'te arayüzün her kutusunu temsil eden öğe.
 - **Voxel art** — dünyayı küçük küplerden oluşan 3B piksellerle kuran görsel stil.
 - **Yaşam döngüsü** — Unity'nin script fonksiyonlarını belirli anlarda çağırma düzeni.
@@ -97,7 +95,7 @@
 - **build** — Unity projesinden oynanabilir uygulama üretme işlemi.
 - **Claude Code** — Unity MCP bağlantısını elle eklediğin ajan istemcisi.
 - **Claude Desktop** — `unity mcp configure claude` komutuyla yapılandırılan masaüstü istemcisi.
-- **commit** — projenin belirli bir anını Git geçmişine kaydeden sürüm kontrol noktası.
+- **commit** — işin o anki halini Git'e kaydetmek. İstersen sonra o noktaya dönersin.
 - **component** — bir GameObject'e davranış veya özellik ekleyen Unity parçası.
 - **Console** — Unity'nin hata, uyarı ve bilgi mesajlarını gösteren penceresi.
 - **CoplayDev MCP for Unity** — Unity için yaklaşık 50 araç sunan, MIT lisanslı topluluk MCP seçeneği.
@@ -108,10 +106,10 @@
 - **Input System** — Unity'nin paket olarak gelen yeni girdi sistemi.
 - **Inspector** — seçili Unity nesnesinin component ve değerlerini gösteren panel.
 - **izin** — ajanın okuyabileceği, yazabileceği veya çalıştırabileceği işlemlerin sınırı.
-- **kural dosyası** — ajana proje ortamını, sınırları ve çalışma biçimini anlatan metin dosyası.
+- **kural dosyası** — AI'a ortamı ve sınırları anlatan proje dosyası. Adı `CLAUDE.md` veya `AGENTS.md`.
 - **lisans** — bir asset'i hangi koşullarda kullanabileceğini belirleyen izinler bütünü.
-- **MCP** — Model Context Protocol; AI'ın dış araçları ortak bir yöntemle çağırmasını sağlayan protokol.
-- **pipeline paketi** — Unity CLI komutlarını açık Unity projesine bağlayan proje paketi.
+- **MCP** — AI'ı Blender veya Unity gibi bir programa bağlayan ortak köprü. AI programın araçlarını çağırır.
+- **pipeline paketi** — AI'ın açık Unity Editör'ünü komutlarla kontrol etmesini sağlayan paket (`com.unity.pipeline`).
 - **prefab** — tekrar kullanılabilen GameObject düzenini asset olarak saklayan Unity yapısı.
 - **prompt** — AI'a verilen görev, bağlam ve sınırların bütünü.
 - **shader** — bir yüzeyin ekranda nasıl çizileceğini belirleyen program.
@@ -134,16 +132,15 @@
 - **araştırmacı** — kaynaklardan olgu ve gerekçe toplayan agent.
 - **bağlam** — modelin o turda görebildiği istekler, dosyalar, kararlar ve konuşma geçmişi.
 - **brief** — agent'a verilen hedef, sınır, kaynak ve bitti tanımını içeren kısa görev tarifi.
-- **doğrulayıcı** — bir iddianın hangi sınıra kadar kanıtlandığını araştıran bağımsız agent.
+- **doğrulayıcı** — işi yapmamış olan, sonucu baştan kontrol eden rol. AI ya da insan olabilir.
 - **eleştirmen** — sonucu somut kırılma senaryolarıyla sınayan bağımsız agent.
-- **hook** — belirli bir olayda otomatik çalışan kontrol veya yardımcı adım.
+- **hook** — belirli bir olayda kendiliğinden çalışan kontrol. Kural bozulursa işi durdurur.
 - **ikinci görüş** — aynı kararı farklı bir model ailesinin bağımsız biçimde incelemesi.
 - **keşifçi** — ilgili dosya, yol veya mevcut yapıyı bulan agent.
 - **kota** — belirli bir zaman aralığında kullanılabilen model kapasitesi.
-- **kütüphane** — projeden bağımsız, kanıtlı ve tek konulu bilgi kayıtları bütünü.
+- **kütüphane** — projeden bağımsız, kanıtlı ve tek konulu bilgi kayıtları.
 - **orkestratör** — işi parçalayan, doğru role dağıtan ve sonuçları birleştiren ana agent.
 - **proje haritası** — bir depoda önemli bilginin hangi dosyada olduğunu gösteren kısa yol dizini.
-- **reviewer** — uygulayıcının çıktısını bağımsız gözle inceleyen kontrol rolü.
 - **shader** — GPU'nun bir yüzeyin veya pikselin nasıl çizileceğine karar veren programı.
 - **skill** — belirli bir görev türü için paketlenmiş tekrar kullanılabilir talimat ve kaynak kümesi.
 - **token** — modelin metni işlerken kullandığı küçük metin birimi.
@@ -169,7 +166,7 @@
 - **Blend Tree** — Birden çok animasyonu Parameter değerine göre ağırlıklarla karıştıran yapı.
 - **blit** — Görüntüyü başka bir çizim hedefine kopyalama veya işleyerek aktarma işlemi.
 - **Bloom** — Parlak bölgelerin çevresine ışık halesi ekleyen post-process efekti.
-- **build** — Projenin oyuncunun çalıştırabileceği çıktıya dönüştürülmüş hali.
+- **build** — Projeden oyuncunun çalıştırabileceği oyun çıktısı üretme işlemi.
 - **Build Profile** — Bir platformun sahne listesi ve build ayarlarını saklayan profil.
 - **Canvas** — uGUI öğelerinin çizildiği kök alan.
 - **Chromatic Aberration** — Renk kanallarını görüntü kenarlarında hafif ayıran lens efekti.
@@ -178,7 +175,6 @@
 - **Color Adjustments** — Pozlama, kontrast, filtre, ton ve doygunluk ayarları grubu.
 - **Compute Thresholds** — Blend Tree içindeki Threshold değerlerini seçilen ölçüte göre hesaplayan işlem.
 - **component** — GameObject'e davranış veya özellik ekleyen Unity parçası.
-- **compression** — Build dosyalarının indirme boyutunu azaltan sıkıştırma işlemi.
 - **CreateProperty** — C# özelliğini UI Toolkit bağlama sistemine görünür yapan etiket.
 - **culling** — Kameranın görmediği objeleri çizim listesinden çıkarma.
 - **data binding** — Veri değişince arayüzü otomatik güncelleyen bağlantı.
@@ -214,14 +210,13 @@
 - **InOutQuad** — Başta ve sonda yavaş, ortada hızlı ilerleyen ease.
 - **Insert** — Tween'i Sequence içinde belirli bir zamana yerleştiren işlem.
 - **Join** — Tween'i Sequence'teki önceki tween ile aynı anda başlatan işlem.
-- **juice / game feel** — Oyuncu girdisine verilen hareketli, görsel ve işitsel geri bildirim bütünü.
+- **juice / game feel** — oyuncunun girdiye karşı aldığı görsel, işitsel ve hareketli geri bildirim bütünü.
 - **justify-content** — Flexbox öğelerini ana eksende hizalayan ve boşluğu dağıtan kural.
 - **keyword** — Shader içinde bir özelliği açıp kapatan derleme anahtarı.
 - **Kill** — Çalışan tween'i durdurup sistemden kaldırma işlemi.
 - **Lerp** — İki değer arasında 0–1 oranıyla karışım yapan işlem.
 - **Linear** — Baştan sona sabit hız veren ease.
 - **Local Volume** — Belirli bir Collider bölgesinde etki eden Volume.
-- **managed thread** — C# çalışma ortamının yönettiği paralel yürütme iş parçacığı.
 - **Master Stack** — Shader Graph'ın vertex ve fragment çıkışlarını toplayan son bölümü.
 - **material** — Shader ile onun renk, texture ve sayı ayarlarını tutan asset.
 - **material instance** — Yalnız bir Renderer için oluşturulan ayrı material kopyası.
@@ -291,13 +286,13 @@
 - **UV** — 3B yüzeyi 2B texture koordinatlarına bağlayan değer çifti.
 - **UXML** — UI öğelerinin yapısını ve iç içe düzenini tutan dosya.
 - **vertex** — Mesh'i oluşturan köşe noktası.
-- **vertical slice** — Oyunun temel kalite hedeflerini küçük bir bölümde birlikte gösteren çalışır örnek.
+- **vertical slice** — oyunun temel oynanış, görsel, ses ve UI kalitesini küçük bir bölümde birlikte gösteren çalışır örnek.
 - **Vignette** — Ekranın kenarlarını karartan veya renklendiren post-process efekti.
 - **VisualElement** — UI Toolkit'teki bütün arayüz öğelerinin temel türü.
 - **Volume** — Post-process efektlerini ve karışım kurallarını taşıyan component.
 - **Volume Profile** — Volume efekt ayarlarını saklayan asset.
-- **WebGL2** — Unity Web build'lerinin yaygın ve kararlı tarayıcı grafik hedefi.
-- **WebGPU** — Unity 6.3'te deneysel olan yeni tarayıcı grafik arayüzü.
 - **Weight** — Volume etkisini 0 ile 1 arasında çarpan değer.
 - **ZTest** — Pikselin mevcut depth değerine göre görünürlüğünü sınayan işlem.
 - **ZWrite** — Shader'ın depth buffer'a değer yazıp yazmayacağını belirleyen ayar.
+- **ClickRaycaster** — bu projede kameraya eklenen, basılınca Physics.Raycast atıp vurulan objedeki IClickable'ı çağıran bileşen.
+- **IClickable** — ClickRaycaster'ın ışının vurduğu objede çağırdığı arayüz.

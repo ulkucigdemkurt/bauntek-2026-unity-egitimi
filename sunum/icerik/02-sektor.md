@@ -109,22 +109,6 @@ süre: 1
 **Konuşmacı notu:**
 Her oyun bu sırayı aynı biçimde izlemez. Jam hedefi küçük bir prototip veya vertical slice olabilir. MVP, bütün özelliklerin tamamlandığı sürüm değildir. Global launch sonrasında LiveOps başlayabilir.
 
----
-## Ek: KPI, oyuncu davranışına sorulan soru
-tür: terimler
-süre: 1
-ek: evet
-
-- **KPI (Key Performance Indicator, temel performans göstergesi):** Hedefe yaklaşılıp yaklaşılmadığını gösteren ölçü.
-- **CPI (Cost Per Install, kurulum başına maliyet):** Reklamla bir oyun kurulumu kazanmanın maliyeti.
-- **D1 / D7 retention (1. gün / 7. gün elde tutma):** Oyuncunun 1 ve 7 gün sonra geri dönme oranı.
-- **ARPDAU (Average Revenue Per Daily Active User, günlük aktif oyuncu başına ortalama gelir):** Aktif oyuncu başına ortalama günlük gelir.
-- **LTV (Lifetime Value, yaşam boyu değer):** Bir oyuncudan beklenen toplam gelir tahmini.
-- Tek bir iyi değer yoktur; tür, ülke ve platform sonucu değiştirir.
-
-**Konuşmacı notu:**
-KPI'ları pazarlama dersi gibi genişletme. Her ölçüyü cevapladığı soruyla anlat. Kaynaktaki değerleri kesin hedef olarak verme.
-
 # BÖLÜM: Geliştiricinin İş Yapış Şekli ve Araçları
 
 ---
@@ -192,25 +176,10 @@ süre: 1
 **Konuşmacı notu:**
 Bir özelliği örnek ver: zıplama yüksekliği. Tasarımcı hedef hissi tarif eder. Yazılımcı değeri ayarlanabilir yapar. Güncel build, ortak kararların görülebildiği yerdir.
 
----
-## Ek: Junior için görünür kanıt
-tür: kontrol-listesi
-süre: 1
-ek: evet
-
-- Küçük, bitmiş ve kolay açılan bir oyun göster.
-- Kendi katkını ve karar nedenini kısa anlat.
-- Temiz dosya yapısı ve okunur not bırak.
-- Geri bildirimi nasıl uyguladığını göster.
-- Jam sonunda öğrendiklerini kaydet.
-
-**Konuşmacı notu:**
-Belirli proje sayısını işe giriş şartı gibi sunma. Bitmiş küçük iş, yarım fikir listesinden daha görünürdür. Portföy tavsiyesini işe alım garantisine dönüştürme.
-
 # SÖZLÜK
 
 - **Asset** — oyunda kullanılan görsel, ses, model, animasyon veya başka içerik dosyası.
-- **Build** — proje dosyalarından çalıştırılabilir oyun çıktısı üretme işlemi.
+- **Build** — projeden oyuncunun çalıştırabileceği oyun çıktısı üretme işlemi.
 - **Crunch** — teslim için sürdürülemez yoğun ve uzun çalışma dönemi.
 - **Çekirdek döngü** — oyuncunun oyun boyunca tekrar ettiği ana eylem zinciri.
 - **Game designer** — oyunun kurallarını, dengesini ve oyuncu deneyimini tasarlayan kişi.
@@ -230,4 +199,4 @@ Belirli proje sayısını işe giriş şartı gibi sunma. Bitmiş küçük iş, 
 - **Sprint** — ekibin kısa bir dönem için seçtiği iş paketi.
 - **Technical artist** — sanat üretimi ile teknik uygulama arasında köprü kuran uzman.
 - **Versiyon kontrol** — dosya değişikliklerini geçmişiyle kaydeden sistem.
-- **Vertical slice** — oyunun küçük, temsilî ve baştan sona oynanabilir parçası.
+- **Vertical slice** — oyunun temel oynanış, görsel, ses ve UI kalitesini küçük bir bölümde birlikte gösteren çalışır örnek.

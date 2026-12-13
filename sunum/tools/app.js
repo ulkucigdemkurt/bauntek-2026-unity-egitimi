@@ -730,7 +730,7 @@
       if (u) im.src = u; else fin(false);
     });
   }
-  // harita: animasyon bitince 11 durak görünür, yol tamam, her durak doğru bölüm slaytına gider; "buradasın" şeritleri tutarlı
+  // harita: animasyon bitince 12 durak görünür, yol tamam, her durak doğru bölüm slaytına gider; "buradasın" şeritleri tutarlı
   function mapTest(r, done) {
     var idx = slides.findIndex(function (s) { return $('.widget[data-w="qmap"]', s); });
     r.mapNodes = false; r.mapDrawn = false; r.mapClick = false; r.mapFail = [];
@@ -756,7 +756,7 @@
       if (s.getAttribute('data-type') !== 'bölüm' || s.getAttribute('data-ek') === '1' || s.getAttribute('data-bonus') === '1') return;
       var items = $$('.pm i', s), c = $$('.pm i.c', s);
       var no = parseInt($('.bno', s).textContent, 10);
-      if (items.length !== 11 || c.length !== 1 || +c[0].textContent !== no || $$('.pm i.d', s).length !== no - 1) { r.pmOk = false; r.mapFail.push('pm:' + (i + 1)); }
+      if (items.length !== 12 || c.length !== 1 || +c[0].textContent !== no || $$('.pm i.d', s).length !== no - 1) { r.pmOk = false; r.mapFail.push('pm:' + (i + 1)); }
     });
     if (idx < 0) { done(); return; }
     show(idx);
@@ -768,7 +768,7 @@
       r.mapMs = Math.round(Math.max.apply(null, anims.map(function (a) { return a.effect.getComputedTiming().endTime; }).concat([0])));
       r.mapAnimOk = anims.length === nodes.length + 1 && r.mapMs >= 2500 && r.mapMs <= 3500;
       anims.forEach(function (a) { a.finish(); });
-      r.mapNodes = nodes.length === 11 && nodes.every(function (n) { return getComputedStyle(n).opacity === '1'; });
+      r.mapNodes = nodes.length === 12 && nodes.every(function (n) { return getComputedStyle(n).opacity === '1'; });
       var dr = $('.qdraw', slides[idx]);
       r.mapDrawn = !!dr && parseFloat(getComputedStyle(dr).strokeDashoffset) === 0;
       var ok = nodes.length > 0;

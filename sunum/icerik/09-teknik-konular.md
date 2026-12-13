@@ -1,12 +1,12 @@
-# BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
+# BÖLÜM: Arayüz, hareket ve görsel efektler
 
 ---
 ## UI Toolkit
 tür: bölüm
 süre: 2
 
-- Menü, HUD (Heads-Up Display, oyun içi bilgi ekranı), skor ve ayar ekranını aynı görsel dille kurar.
-- Yapı ile görünümü ayırır; değişiklik tek yerden yayılır.
+- UI Toolkit ile menüyü, HUD'u (Heads-Up Display, oyun içi bilgi ekranı), skor ve ayar ekranını aynı görsel dille kurarsın.
+- Yapıyı ve görünümü ayrı tutar. Bir yerde yaptığın değişiklik her yere yansır.
 - Elle koordinat vermek yerine esnek yerleşim kullanır.
 - Hedef: her çözünürlükte okunur, hızlı değiştirilebilir arayüz.
 
@@ -23,9 +23,9 @@ süre: 2
 tür: terimler
 süre: 3
 
-- UXML (Unity Extensible Markup Language, Unity genişletilebilir işaretleme dili) yapısını **Window > UI Toolkit > UI Builder** ile aç; öğeler **Hierarchy** panelinde görünür.
-- USS (Unity Style Sheet, Unity stil dosyası) seçicileri **StyleSheets** panelinde görünür; seçili öğenin ayarları **Inspector** panelinde değişir.
-- C# davranışı taşır; UIDocument için **Source Asset**, **Panel Settings** ve **Sort Order** alanlarını doldur.
+- UXML (Unity Extensible Markup Language, Unity genişletilebilir işaretleme dili) arayüzün yapısını tutar. **Window > UI Toolkit > UI Builder** ile aç. Öğeler **Hierarchy** panelinde görünür.
+- USS (Unity Style Sheet, Unity stil dosyası) görünümü tutar. Seçiciler, yani "hangi öğeye hangi stil" kuralları, **StyleSheets** panelinde görünür. Seçili öğenin ayarlarını **Inspector** panelinde değiştirirsin.
+- C# davranışı taşır. UIDocument component'inde **Source Asset**, **Panel Settings** ve **Sort Order** alanlarını doldur.
 
 **Terimler**
 - **UXML** — arayüz öğelerinin yapısını ve iç içe düzenini tutan dosya.
@@ -45,8 +45,8 @@ süre: 3
 
 - Yön için **Inspector > Flex > Direction** alanını kullan.
 - Büyüme için **Inspector > Flex > Grow** değerini değiştir.
-- Ana eksen için **Inspector > Align > Justify Content** seçeneğini kullan.
-- Çapraz eksen için **Inspector > Align > Align Items** seçeneğini kullan.
+- Dizilim yönünde (ana eksen) hizalamak için **Inspector > Align > Justify Content** kullan.
+- Dik yönde (çapraz eksen) hizalamak için **Inspector > Align > Align Items** kullan.
 - Ekran değişince bu ilişkiler yeniden hesaplanır.
 
 **Terimler**
@@ -85,7 +85,7 @@ süre: 3
 | Flexbox ve runtime data binding | UI Toolkit |
 | Animation Clip veya Timeline bağlantısı | uGUI |
 
-- Unity 6.3 dokümanı runtime UI için ana öneri olarak hâlâ uGUI'yi gösterir.
+- Unity 6.3 dokümanı, oyun içi arayüz için hâlâ uGUI'yi öneriyor.
 - Ekip uGUI biliyorsa jam ortasında sistem değiştirme.
 
 **Terimler**
@@ -103,13 +103,13 @@ Burada “yeni olan her zaman daha iyi” iddiasını özellikle kır. UI Toolki
 tür: vaka
 süre: 3
 
-- Hierarchy'de kök öğeyi seç.
-- **Inspector > Flex > Grow = 1** ile kökü boşluğa yay.
+- Hierarchy'de kök öğeyi (en dıştaki kutuyu) seç.
+- **Inspector > Flex > Grow = 1** ile kökü boş alana yay.
 - **Inspector > Align** altında çocukların hizasını ayarla.
 - **Inspector > Size** ve **Margin & Padding** alanlarında sabit değerleri kontrol et.
 - Panel Settings asset'inde **Scale Mode** ve **Reference Resolution** değerlerini hedef ekranlarda dene.
 
-**Vaka:** Can barı editörde doğru, farklı çözünürlükte ekran dışına çıkıyor. → **Çözüm:** Sabit koordinat yerine Flexbox, göreli boyut ve hedef ekran testleri kullan.
+**Vaka:** Can barı editörde doğru, farklı çözünürlükte ekran dışına çıkıyor. → **Çözüm:** Sabit koordinat yerine Flexbox ve ekrana göre değişen boyut kullan. Hedef ekranların hepsinde dene.
 
 **Konuşmacı notu:**
 Önce kök öğenin alanı doldurup doldurmadığına bak. Sonra çocukların hizasını ve boyut sınırlarını kontrol et. Panel Settings içindeki Scale Mode görünümünü dersten önce editörde kontrol et. Game view çözünürlük seçiminin yolunu da dersten önce editörde kontrol et.
@@ -199,12 +199,12 @@ tür: anlatım
 süre: 2
 ek: evet
 
-- HudData adlı ScriptableObject sınıfında Health ve Score bulunur. İkisi de [CreateProperty] ile binding'e açıktır. Değer değişiklikleri INotifyBindablePropertyChanged ile bildirilir.
-- Project'te sağ tık > Create > Jam Demo > HUD Data yoluyla tek asset oluşturulur. Kodda static yoktur. Herkes aynı dosyayı gösterdiği için tek nesne gibi davranır.
-- Aynı asset, UI Builder binding panelinin Data Source'una ve HudController'ın veri alanına verilir. UXML yalnız proje dosyalarını gösterebilir. Sahnedeki objeyi gösteremediği için veri kaynağı asset olmak zorundadır.
-- Asıl değerler, sahnedeki oyuncu istatistik objesinin Health ve ScoreCounter bileşenlerinden gelir. HudController başlangıçta bunları asset'e yazar. Asset sahneyi tanıyamadığı için bu köprü gereklidir.
-- HudController, bileşenlerin olaylarını dinler. Her değişimde asset'i günceller. Asset değişince bağlı Label'lar kendiliğinden yenilenir.
-- Asset'te Inspector'dan girilen değer yoktur. Değerler kaydedilmez. Play'den çıkınca asset değişmiş kalmaz.
+- HudData adlı ScriptableObject sınıfı Health ve Score değerlerini tutar. İkisi de [CreateProperty] ile binding'e açıktır. Değer değişince INotifyBindablePropertyChanged ile haber verilir.
+- Project'te sağ tık > Create > Jam Demo > HUD Data ile tek bir asset oluşturulur. Kodda static yoktur. Herkes aynı dosyayı gösterdiği için asset tek bir nesne gibi davranır.
+- Aynı asset hem UI Builder'daki binding panelinin Data Source alanına hem HudController'ın veri alanına verilir. UXML yalnız proje dosyalarını gösterebilir, sahnedeki objeyi gösteremez. Bu yüzden veri kaynağı asset olmak zorundadır.
+- Asıl değerler sahnedeki oyuncu istatistik objesinin Health ve ScoreCounter bileşenlerinde durur. HudController başlangıçta bunları asset'e yazar. Asset sahneyi tanımadığı için bu köprü gerekir.
+- HudController bileşenlerin olaylarını dinler. Değer her değiştiğinde asset'i günceller. Asset değişince bağlı Label'lar kendiliğinden yenilenir.
+- Asset'te Inspector'dan girilen bir değer yoktur. Değerler kaydedilmez. Play'den çıkınca asset değişmiş kalmaz.
 
 **Terimler**
 
@@ -287,23 +287,23 @@ süre: 2
 - **Pick Element** seç ve Game view'da sorunlu öğeye tıkla.
 - Ekran boşsa UI Document içindeki **Panel Settings** ve **Source Asset** alanlarına bak.
 - Stil yanlışsa **Matching Selectors** listesini kontrol et.
-- Binding susuyorsa **Data Source** ve **Data Source Path** alanlarına bak.
-- Debugger'da yaptığın inline stil değişikliğinin kaydedilmediğini unutma.
+- Veri ekrana yansımıyorsa **Data Source** ve **Data Source Path** alanlarına bak.
+- Debugger'da yaptığın stil değişikliği (inline stil) kaydedilmez. Unutma.
 
 **Konuşmacı notu:**
 Önce canlı öğeyi Pick Element ile seç. Sonra bağlantıyı, yerleşimi, seçiciyi ve veriyi sırayla kontrol et. UI Builder Canvas'ında seçim yapacaksan Preview'u aç. Event Debugger ve Layout Debugger ayar yolunu dersten önce editörde kontrol et.
 
-# BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
+# BÖLÜM: Arayüz, hareket ve görsel efektler
 
 ---
 ## DOTween
 tür: bölüm
 süre: 3
 
-- Oyuncu vurdu; sistem doğru çalıştı.
-- Ekranda ağırlık, tepki ve ritim yoksa vuruş “yok” gibi gelir.
-- DOTween, değerleri zaman içinde değiştirerek hızlı mikro animasyon kurar.
-- Jam hedefi: mekaniği değiştirmeden geri bildirimi güçlendirmek.
+- Oyuncu düşmana vurdu ve hasar doğru hesaplandı.
+- Ekranda ağırlık ve tepki yoksa vuruş hissedilmez.
+- DOTween, bir değeri zamanla değiştirerek kısa animasyonlar yapar. Örnek: nesne büyür, küçülür, kayar.
+- Jam hedefi: oyunun kuralını değiştirmeden oyuncuya verdiğin tepkiyi güçlendirmek.
 
 **Terimler**
 - **DOTween** — Unity'de kodla kısa animasyonlar kuran üçüncü taraf tween kütüphanesi.
@@ -388,7 +388,7 @@ DOTween.Sequence()
 Kapak ve kilit birlikte hareket eder; ardından ödül yukarı çıkar.
 
 **Terimler**
-- **Sequence** — birden çok tween'i sıra ve eşzaman ilişkisiyle yöneten yapı.
+- **Sequence** — birden çok tween'i art arda ya da aynı anda oynatan yapı.
 - **Append** — yeni tween'i Sequence'in sonuna ekler.
 - **Join** — yeni tween'i önceki tween ile aynı anda başlatır.
 - **Insert** — tween'i Sequence içinde belirli bir zamana yerleştirir.
@@ -401,12 +401,12 @@ Kodu satır satır zaman çizgisine çevir. `Append` ile `Join` farkını öğre
 tür: vaka
 süre: 2
 
-- Tek efekt yerine aynı ana hizmet eden katmanlar kur.
-- Punch scale: temasın biçim tepkisi.
-- Shake: kuvvetin kamera tepkisi.
-- Renk flash: hasarın okunurluğu.
-- Parçacık ve ses: temasın yeri ve malzemesi.
-- Kısa tut; önemli anı gürültüye boğma.
+- Tek efekt yerine, aynı ana hizmet eden birkaç küçük efekt ekle.
+- Punch scale: nesne vurulunca bir an büyür, sonra eski haline döner.
+- Shake: kamera hafifçe sallanır. Vuruşun gücünü gösterir.
+- Renk flash: nesne bir an renk değiştirir. Hasar aldığı anlaşılır.
+- Parçacık ve ses: vuruşun nerede ve neye olduğunu gösterir.
+- Hepsini kısa tut. Yoksa önemli an kalabalıkta kaybolur.
 
 **Terimler**
 - **punch scale** — ölçeği kısa süre itip geri getiren darbe animasyonu.
@@ -414,7 +414,7 @@ süre: 2
 - **hit flash** — hasar anında nesnenin rengini kısa süre değiştiren görsel tepki.
 - **anticipation** — ana hareketten önce yönü ve gücü haber veren hazırlık hareketi.
 
-**Vaka:** Hasar kodu çalışıyor ama oyuncu vuruşu fark etmiyor. → **Çözüm:** Aynı olaya küçük ölçek, kamera, renk, parçacık ve ses tepkilerini ölçülü katmanla.
+**Vaka:** Hasar kodu çalışıyor ama oyuncu vuruşu fark etmiyor. → **Çözüm:** Aynı olaya küçük ölçek, kamera, renk, parçacık ve ses tepkilerini ekle. Hepsini ölçülü tut.
 
 **Konuşmacı notu:**
 Her katmanı tek tek açarak hangi bilginin eklendiğini anlat. Kamera sarsıntısının sürekli ve güçlü kullanılmasının rahatsız edebileceğini vurgula. İyi juice, mekanik bilgiyi örten değil görünür yapan juice'tur.
@@ -454,7 +454,7 @@ süre: 3
 - Punch scale, shake ve renk flash'ı tek tek aç.
 - Sequence ile sandık açılışını izle.
 - UI Toolkit öğesinin opacity değerini oynat.
-- Sonunda bütün juice katmanlarını tek tuşla karşılaştır.
+- Sonunda bütün juice efektlerini tek tuşla aç kapa ve farkı gör.
 
 **Demo:** `JamDemo/03_DOTween` ease küpleri, punch, shake, flash, sandık Sequence'i, `DOTween.To` ve `SetLink`; ardından `JamDemo/06_JuiceAcKapa` önce/sonra karşılaştırması.
 
@@ -466,12 +466,12 @@ süre: 3
 tür: kontrol-listesi
 süre: 2
 
-- Yok edilen hedef: `SetLink` kullan.
-- Üst üste tween: yenisinden önce eskisini `Kill` et.
-- Pause menüsü durdu: timescale bağımsız güncelleme kullan.
-- Sequence içindeki link çalışmadı: linki Sequence'e ver.
-- Biten tween yeniden oynamadı: AutoKill davranışını kontrol et.
-- Modül metodu yok: DOTween Setup işlemini kontrol et.
+- Nesne yok edildi ama tween sürüyor: `SetLink` kullan.
+- Aynı nesnede tween'ler üst üste biniyor: yenisinden önce eskisini `Kill` et.
+- Pause menüsündeki animasyon durdu: timescale'den bağımsız güncelleme kullan.
+- Sequence içindeki link çalışmadı: linki tween'lere değil Sequence'in kendisine ver.
+- Biten tween tekrar oynamadı: AutoKill varsayılanı tween'i bitince siler. Bu davranışı kontrol et.
+- Bazı DOTween metotları bulunamıyor: DOTween Setup işlemini kontrol et.
 
 **Terimler**
 - **timescale** — oyun zamanının akış hızını belirleyen çarpan.
@@ -482,7 +482,7 @@ süre: 2
 **Konuşmacı notu:**
 Bu listeyi hata mesajı ezberi gibi değil, ömür ve zaman yönetimi olarak toparla. Pause menüsünün oyun zamanı durduğunda da çalışması gerektiğini örnek ver. Obje havuzu kullanan ekiplerin nesne kapanırken eski tween'leri temizlemesi gerektiğini ekle.
 
-# BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
+# BÖLÜM: Arayüz, hareket ve görsel efektler
 
 ---
 ## Shader
@@ -492,7 +492,7 @@ süre: 3
 - Bir obje yalnız model ve resim değildir.
 - Işığa, kameraya, zamana ve oyun durumuna göre görünümü değişebilir.
 - Shader, GPU'ya her köşe ve piksel için ne hesaplayacağını söyler.
-- Jamde dissolve, rim, akan yüzey ve hit flash gibi güçlü işaretler üretir.
+- Jam'de dissolve, rim, akan yüzey ve hit flash gibi dikkat çeken efektler üretir.
 
 **Terimler**
 - **shader** — GPU'da çalışan ve objenin ekranda nasıl boyanacağını belirleyen program.
@@ -533,7 +533,7 @@ ek: evet
 - Fragment aşaması piksellerin rengini hesaplar.
 - UV (U ve V doku eksenleri, iki boyutlu doku koordinatları), 3B yüzeyde 2B texture'ın nereye oturduğunu söyler.
 - Normal, yüzeyin baktığı yönü ışık hesabına verir.
-- Alpha görünürlüğü, emission kendi ışığını belirler.
+- Alpha saydamlığı belirler. Emission, yüzeyin kendi ışığını belirler.
 
 **Terimler**
 - **vertex** — mesh'i oluşturan köşe noktası.
@@ -558,7 +558,7 @@ ek: evet
 | Shader Graph | Düğümle hızlı deneme | Büyük graph okunamaz hale gelebilir |
 
 - İki yol da sonunda GPU'nun çalıştıracağı shader üretir.
-- Jamde önce en hızlı okunur yolu seç; gerektiğinde koda in.
+- Jam'de önce en kolay okunan yolu seç. Gerekirse koda geç.
 
 **Terimler**
 - **HLSL** — Unity shader'larında kullanılan yüksek seviyeli shader programlama dili.
@@ -575,11 +575,11 @@ Kod bilenleri Graph'ı küçümsememeleri, sanatçıları da koddan korkmamalar�
 tür: anlatım
 süre: 3
 
-- Dissolve: noise ile threshold karşılaştır, alpha clipping uygula.
-- Fresnel/rim: kamera açısına göre kenarı emission ile vurgula.
-- Kayan UV: UV'ye zamanla offset ekle.
-- Vertex wave: vertex konumuna sinüs dalgası ekle.
-- Hit flash: ana renk ile vurgu rengini Lerp ile karıştır.
+- Dissolve: noise desenini bir eşik değeriyle (threshold) karşılaştır. Eşiğin altındaki pikselleri at (alpha clipping).
+- Fresnel/rim: kameraya eğik duran kenarları emission ile parlat.
+- Kayan UV: UV'ye zamanla bir kaydırma (offset) ekle. Doku akıyormuş gibi görünür.
+- Vertex wave: vertex konumlarına sinüs dalgası ekle. Yüzey dalgalanır.
+- Hit flash: ana renkle vurgu rengini Lerp ile karıştır. Vurulan nesne bir an renk değiştirir.
 
 **Terimler**
 - **noise** — düzenli tekrar hissini kıran, sözde rastgele desen.
@@ -621,8 +621,8 @@ süre: 3
 ek: evet
 
 - Eşiği artırdıkça noise desenine göre pikseller kaybolur.
-- Kenar genişliği, kaybolan alanın sınırını seçer.
-- Emission kenarı parlak bir vurguya dönüştürür.
+- Kenar genişliği, kaybolan alanın kenarındaki şeridin kalınlığını belirler.
+- Emission o şeridi parlatır.
 
 **Etkileşim:** Ortada gürültü dokusuyla eriyen bir kart veya daire olsun. “Erime” kaydırıcısı 0–100, “Kenar genişliği” kaydırıcısı 0–20, “Kenar parlaklığı” kaydırıcısı 0–100 olsun. “Gürültüyü göster”, “Alpha clipping'i göster” ve “Parlak kenar” aç/kapa düğmeleri bulunsun. Alt açıklama sırasıyla “Noise”, “Threshold”, “Atılan piksel”, “Emission kenarı” aşamalarını vurgulasın.
 
@@ -671,18 +671,18 @@ tür: vaka
 süre: 3
 ek: evet
 
-- Her kitapta kirli ve temiz texture bulunur.
-- Özel shader, render texture maskesine göre ikisini Lerp ile karıştırır.
-- Fare UV konumuna göre maskeye iz bırakır.
-- CPU geri okuması her kare yapılsaydı oyun oynanamaz hale gelirdi.
-- Kontrol, fırça kalkınca yapılmış ve iki kareye bölünmüş.
+- Oyunda her kitabın kirli ve temiz bir texture'ı vardır.
+- Özel shader, bir render texture maskesine bakıp ikisini Lerp ile karıştırır.
+- Fare nereyi sürerse, UV konumuna göre maskeye iz bırakır.
+- Maskeyi her kare GPU'dan CPU'ya geri okumak oyunu oynanamaz hale getirirdi.
+- Geliştirici kontrolü fırça kalkınca yapmış ve iki kareye bölmüş.
 
 **Terimler**
 - **render texture** — GPU'nun ekrana değil, yeniden kullanılabilen bir texture'a çizdiği hedef.
 - **blit** — bir görüntüyü başka bir çizim hedefine kopyalama veya işleyerek aktarma işlemi.
 - **GPU readback** — GPU'daki görüntü verisini CPU tarafına geri okuma işlemi.
 
-**Vaka:** Boyanma yüzdesini her kare CPU'da saymak oyunu yavaşlatıyor. → **Çözüm:** Ağır kontrolü etkileşimin bittiği ana taşı, işi böl ve bitmiş parçaları atla.
+**Vaka:** Boyanma yüzdesini her kare CPU'da saymak oyunu yavaşlatıyor. → **Çözüm:** Ağır kontrolü oyuncu fırçayı kaldırınca yap. İşi birkaç kareye böl. Tamamlanmış parçaları tekrar kontrol etme.
 
 **Konuşmacı notu:**
 Bu örneğin Rebound geliştiricisinin post-mortem yazısından geldiğini söyle. Rebound'un Shader Graph kullandığı doğrulanmadı; yalnız özel shader ve render texture yaklaşımı kesin. Buradaki ana ders yalnız shader tekniği değil, pahalı işi oyuncunun fark etmeyeceği ana saklamaktır.
@@ -693,12 +693,12 @@ tür: kontrol-listesi
 süre: 3
 ek: evet
 
-- Material pembe: render pipeline uyumu veya derleme hatasını kontrol et.
+- Material pembe görünüyor: shader projenin render pipeline'ıyla uyumlu mu, derleme hatası var mı, bak.
 - Dissolve görünmüyor: alpha clipping açık mı?
 - Vertex wave düz: mesh'te yeterli vertex var mı?
-- Property değişmiyor: kod, Blackboard'daki Reference adını mı kullanıyor?
-- Çok keyword: variant sayısı çarpılarak büyür.
-- Web hedefi: özel shader'ı gerçek build'de erken dene.
+- Kodla verdiğin property değişmiyor: kodda Blackboard'daki Reference adını mı yazdın?
+- Çok fazla keyword varsa shader variant sayısı çarpılarak büyür.
+- Oyun web'e çıkacaksa özel shader'ı gerçek build'de erkenden dene.
 
 **Terimler**
 - **keyword** — shader içinde bir özelliği açıp kapatan derleme anahtarı.
@@ -709,17 +709,17 @@ ek: evet
 **Konuşmacı notu:**
 Pembe material'i “texture eksik” sanmanın yaygın olduğunu, önce pipeline ve Console'a bakılması gerektiğini söyle. On bağımsız aç/kapa keyword'ün 1024 birleşim üretebildiği kaynakta verilen örnektir; gereksiz anahtarların build'i büyüttüğünü anlat. WebGPU'nun Unity 6.3'te deneysel olduğunu, jam için güvenli hedefin WebGL2 olduğunu hatırlat.
 
-# BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
+# BÖLÜM: Arayüz, hareket ve görsel efektler
 
 ---
 ## Post Process
 tür: bölüm
 süre: 2
 
-- Sahne çizildikten sonra tüm görüntüye efekt uygular.
-- Tek tek material değiştirmeden ortak atmosfer kurar.
-- Bloom ışığı, vignette odağı, color grading ruh hâlini taşır.
-- Jamde hızlı sonuç verir; aşırısı görüntüyü ve performansı boğar.
+- Post process, sahne çizildikten sonra tüm görüntüye efekt uygular.
+- Her material'i tek tek değiştirmeden sahneye ortak bir hava verir.
+- Bloom parlak yerleri ışıldatır. Vignette ekran kenarını karartıp odağı ortaya çeker. Color grading ruh hâlini belirler.
+- Jam'de hızlı sonuç verir. Fazlası görüntüyü bozar ve oyunu yavaşlatır.
 
 **Terimler**
 - **post process** — sahne çizildikten sonra tüm ekrana uygulanan efekt zinciri.
@@ -736,8 +736,8 @@ süre: 3
 
 - Global Volume her yerde etkilidir.
 - Local Volume yalnız tanımlı bölgenin çevresinde etkilidir.
-- Profile ayarları, Override tek tek efektleri tutar.
-- Priority çatışmayı, Weight toplam etkiyi belirler.
+- Profile ayarları saklar. Override, tek tek efektleri tutar.
+- Priority çakışmada hangisinin geçerli olacağını, Weight etkinin gücünü belirler.
 - Blend Distance bölge geçişini yumuşatır.
 
 **Terimler**
@@ -760,7 +760,7 @@ süre: 3
 
 - Bloom parlak alanları, Vignette ekran kenarlarını etkiler.
 - Color Adjustments pozlama, kontrast ve doygunluğu düzenler.
-- Tonemapping HDR (High Dynamic Range, yüksek dinamik aralık) renkleri ekran aralığına sıkıştırır.
+- Tonemapping, HDR (yüksek dinamik aralık) renkleri ekranın gösterebildiği aralığa sıkıştırır.
 - Film Grain ve Chromatic Aberration'ı ölçülü kullan.
 
 **Terimler**
@@ -782,13 +782,13 @@ Hazır ayarlardan önce nötr görüntüyü kısa süre göster. Her preset'te h
 tür: vaka
 süre: 2
 
-- Kamera post-process ayarını kontrol et.
-- Volume GameObject'inin layer'ı ile kamera maskesini eşleştir.
+- Kamerada post-processing'in açık olduğuna bak.
+- Volume GameObject'inin layer'ı ile kameranın maskesini eşleştir.
 - Profile içindeki parametre kutularının işaretli olduğuna bak.
-- Local Volume ise Collider ve bölgeyi kontrol et.
-- Birden çok Volume varsa Priority değerlerini açıkça ayır.
+- Local Volume ise Collider'ı ve bölgeyi kontrol et.
+- Birden çok Volume varsa Priority değerlerini birbirinden farklı yap.
 
-**Vaka:** Volume var, değerler değişiyor ama Game görünümünde hiçbir etki yok. → **Çözüm:** Kamera → layer/mask → profile override → Collider → Priority sırasıyla teşhis et.
+**Vaka:** Volume var, değerler değişiyor ama Game görünümünde hiçbir etki yok. → **Çözüm:** Sırayla bak: kamera, layer ve mask, profile içindeki override kutuları, Collider, Priority.
 
 **Konuşmacı notu:**
 Bu sırayı ezberletmek yerine ekranda yukarıdan aşağı uygula. İlk rastlanan neden çoğu zaman yanlış bağlantı veya işaretlenmemiş override'dır. Kamera Inspector'ındaki alanların tam konumunu 6000.3.28f1'de dersten önce kontrol et.
@@ -800,7 +800,7 @@ süre: 2
 
 - Global Volume efektlerini tek tek aç ve kapat.
 - Local Volume bölgesine gir; Blend Distance farkını göster.
-- Tuşla override aç/kapa.
+- Bir tuşla override'ı aç ve kapat.
 - Hasarda kırmızı vignette darbesini oynat.
 
 **Demo:** `JamDemo/05_PostProcess` Global Volume, Bloom, Vignette, Color Adjustments, Tonemapping, Film Grain, Chromatic Aberration; Local Volume, Blend Distance, tuşla override ve kırmızı hasar vignette'i.
@@ -813,10 +813,10 @@ süre: 2
 tür: kontrol-listesi
 süre: 2
 
-- Bloom için gereksiz yüksek kaliteyi kapatmayı değerlendir.
-- Ucuz çekirdek: Bloom, Vignette, Color Adjustments, Tonemapping.
-- Depth of Field ve Motion Blur'u düşük hedefte dikkatle kullan.
-- Her tam ekran efekt, fill-rate ve bant genişliği harcar.
+- Bloom'un kalite ayarını gereksiz yüksek tutma.
+- Ucuz efektler: Bloom, Vignette, Color Adjustments, Tonemapping.
+- Zayıf cihazlarda Depth of Field ve Motion Blur'u dikkatli kullan.
+- Her tam ekran efekt GPU'nun piksel boyama gücünü (fill-rate) ve bellek bant genişliğini harcar.
 - Web build'i gerçek tarayıcı ve hedef cihazda dene.
 
 **Terimler**
@@ -828,7 +828,7 @@ süre: 2
 **Konuşmacı notu:**
 Web için kesin bir “şu kadar efekt” sayısı vermekten kaçın; kaynakta sayısal sınır doğrulanmadı. Aynı efektin güçlü masaüstü ile düşük güçlü tarayıcıda farklı maliyet taşıdığını anlat. Performans kararının editörde değil, build üzerinde ölçüldüğünü vurgula.
 
-# BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
+# BÖLÜM: Arayüz, hareket ve görsel efektler
 
 ---
 ## URP çizim sırası
@@ -837,7 +837,7 @@ süre: 2
 
 - Kamera her şeyi tek seferde boyamaz.
 - Objeler gruplara ayrılır ve belirli sırada çizilir.
-- Depth buffer görünür yüzeyi seçer.
+- Depth buffer, hangi yüzeyin önde göründüğüne karar verir.
 - Saydamlık ve tam ekran efektleri bu düzeni karmaşıklaştırır.
 
 **Terimler**
@@ -893,9 +893,9 @@ tür: vaka
 süre: 2
 
 - Saydam yüzeyler genellikle depth'e yazmaz.
-- Kamera uzaklığına göre arkadan öne sıralama, iç içe yüzeylerde şaşabilir.
-- Önce Sorting Priority ile açık sıra ver.
-- Uygunsa yarı saydamlığı Alpha Clipping'e çevir.
+- Unity saydamları kameraya uzaklığına göre arkadan öne sıralar. İç içe yüzeylerde şaşabilir.
+- Önce Sorting Priority ile sırayı kendin ver.
+- Uygunsa yarı saydamlık yerine Alpha Clipping kullan.
 - Gerekirse büyük objeyi daha küçük parçalara ayır.
 
 **Terimler**
@@ -904,7 +904,7 @@ süre: 2
 - **Sorting Priority** — aynı çizim grubundaki material'lerin sırasını etkileyen URP ayarı.
 - **overdraw** — aynı pikselin bir kare içinde birden çok kez boyanması.
 
-**Vaka:** Kamera dönünce iki saydam yüzey aniden yanlış sıraya geçiyor. → **Çözüm:** Önce Sorting Priority; uygunsa Alpha Clipping; yetmezse geometriyi ve saydamlık ihtiyacını yeniden düzenle.
+**Vaka:** Kamera dönünce iki saydam yüzey aniden yanlış sıraya geçiyor. → **Çözüm:** Önce Sorting Priority; uygunsa Alpha Clipping; yetmezse objeyi parçala ya da saydamlığı gözden geçir.
 
 **Konuşmacı notu:**
 Cam, saç, duman ve parçacık gibi genel sektör örneklerini ver; belirli bir oyuna teknik atfetme. Sorting Priority'nin her karmaşık iç içe geometriyi çözen sihirli düğme olmadığını söyle. Alpha Clipping'in yumuşak saydamlık vermediğini, pikseli ya tuttuğunu ya attığını hatırlat.
@@ -915,9 +915,9 @@ tür: demo
 süre: 2
 
 - Opaque, Skybox, Transparent ve post-process olaylarını sırayla gez.
-- Bloom'u açıp kapat; pass değişimini izle.
+- Bloom'u açıp kapat; çizim adımlarının (pass) değişimini izle.
 - Saydam sıralama sorununu Sorting Priority ile düzelt.
-- Etkisi görünmeyen pass'i Render Graph Viewer'da ara.
+- Etkisi görünmeyen adımı Render Graph Viewer'da ara.
 
 **Demo:** `JamDemo/04_Shader` ve `JamDemo/05_PostProcess` sahnelerinde Frame Debugger ile çizim olayları; saydam material sırası ve post-process pass'leri.
 
@@ -935,10 +935,10 @@ Frame Debugger'da sonucu geriye sararak hangi olayda bozulduğunu bul. Render Gr
 tür: anlatım
 süre: 3
 
-- 3D objeye tıklanmıyor → Event System, kamerada Physics Raycaster ve objede Collider birlikte şart. Biri eksikse Unity uyarı vermez.
+- 3D objeye tıklanmıyor → Üçü birlikte gerekir: Event System, kamerada Physics Raycaster ve objede Collider. Biri eksikse Unity uyarı vermez.
 - Event Trigger listesinde fonksiyon görünmüyor → Fonksiyon public değildir; public yap.
-- UI Builder'da kutu ekranı kaplıyor → UI Builder, Library'den sürüklenen Visual Element'e doğrudan Flex Grow 1 yazar; stil dosyasındaki yüksekliği ezer. Inspector > Flex > Grow'a sağ tık > Unset seç. Viewport'ta kenarından sürükleyerek boyutlandırmak da öğeye doğrudan Width yazar; aynı yolla Unset seç.
-- UI Builder sağlam dosyayı “invalid UXML” diyerek açmıyor → Bağlı dosya Unity dışından silinince veya taşınınca eski hata işareti kalır. Project'te dosyaya sağ tık > Reimport seç. Dosyaları Explorer'dan değil, Unity'nin Project penceresinden sil ve taşı.
+- UI Builder'da kutu ekranı kaplıyor → UI Builder, Library'den sürüklenen Visual Element'e doğrudan Flex Grow 1 yazar. Bu değer stil dosyasındaki yüksekliği ezer. Çözüm: Inspector > Flex > Grow'a sağ tık > Unset seç. Viewport'ta kenarından sürükleyerek boyutlandırırsan öğeye doğrudan Width yazılır. Onu da aynı yolla Unset et.
+- UI Builder sağlam dosyayı “invalid UXML” diyerek açmıyor → Bağlı dosyayı Unity dışında silersen ya da taşırsan eski hata işareti kalır. Project'te dosyaya sağ tık > Reimport seç. Dosyaları Explorer'dan değil, Unity'nin Project penceresinden sil ve taşı.
 - Köşedeki UI yarım görünüyor → Game penceresinde Scale 1x'i aşınca görüntü yakınlaşır, kenarlar kesilir. Scale'i 1x'e çek; UI'a kenar boşluğu ver.
 
 **Terimler**
@@ -953,9 +953,9 @@ Tıklama için gereken üç parçayı göster; biri eksikken uyarı gelmediğine
 tür: anlatım
 süre: 3
 
-- Animation Event çalışıyor ama ses yok → Sesi çalan bileşende ses listesi ya da Audio Source alanı boş; script uyarısız çıkar. Bu alanları doldur.
+- Animation Event çalışıyor ama ses yok → Sesi çalan bileşende ses listesi ya da Audio Source alanı boştur. Script hata vermeden sessiz kalır. Bu alanları doldur.
 - Saydam obje yanlış objenin önüne çiziliyor → Saydamlar, obje merkezinin kameraya uzaklığına göre sıralanır. İçteki objeye Sorting Priority -1 veya dıştakine +1 ver.
-- Local Volume, örneğin Sphere Volume, çalışmıyor gibi → Bölgeyi boyamaz; kamera Collider'ın içine girince bütün ekranı değiştirir. Local Volume'a Global Volume'dan yüksek Priority ver.
+- Local Volume (örneğin Sphere Volume) çalışmıyor gibi → Etkisi bölgedeki objelere değil, kameraya uygulanır. Kamera Collider'ın içine girince bütün ekran değişir. Local Volume'a Global Volume'dan yüksek Priority ver.
 - Havadaki ışık huzmesi görünmüyor → URP'de hazır volumetrik ışık yok; HDRP'de var. Sahte ışık konisi ya da eklenti kullan.
 - Materyal pembe görünüyor → Shader projenin render pipeline'ıyla uyumsuz. HDRP veya Built-in için yazılmış Shader, URP'de uyumsuz olabilir; URP sürümünü kullan.
 

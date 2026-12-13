@@ -56,8 +56,9 @@ süre: 1
 - 7. Unity MCP, CLI ve AI
 - 8. Yapım süreçleri ve terimler
 - 9. Unity
-- 10. UI Toolkit ve görsel efektler
-- 11. Kapanış
+- 10. Arayüz, hareket ve görsel efektler
+- 11. Canlı yapım: adım adım örnekler
+- 12. Kapanış
 
 **Konuşmacı notu:**
 Bu slayt iki günün yön tabelasıdır. Kısa durak adlarını burada açıklama. Oyun yapımını ana yol; yapay zekâ ve araçları destekleyici duraklar olarak göster.
@@ -81,9 +82,9 @@ Başarı ölçüsü öğrenilen araç sayısı değildir. Hedef, belirsiz fikri 
 
 - **AI** — metin, görsel, kod veya başka çıktılar üretebilen yapay zekâ sistemleri.
 - **CLI** — komut yazarak program çalıştırmayı sağlayan arayüz.
-- **DOTween** — Unity içinde animasyon geçişleri kurmayı kolaylaştıran araç.
+- **DOTween** — Unity'de kodla kısa animasyonlar kuran üçüncü taraf tween kütüphanesi.
 - **Game jam** — küçük bir ekibin sınırlı sürede oynanabilir oyun ürettiği etkinlik.
-- **MCP** — AI sistemlerinin araçlar ve veri kaynaklarıyla bağlantı kurmasını sağlayan standart.
+- **MCP** — AI'ı Blender veya Unity gibi bir programa bağlayan ortak köprü. AI programın araçlarını çağırır.
 - **Post process** — görüntü ekrana çizildikten sonra uygulanan görsel işlemler.
 - **Prototip** — bir fikrin çalışıp çalışmadığını hızlıca sınayan erken sürüm.
 - **Shader** — bir yüzeyin veya pikselin ekranda nasıl görüneceğini belirleyen program.

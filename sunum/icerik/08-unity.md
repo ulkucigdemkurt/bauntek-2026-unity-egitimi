@@ -32,9 +32,9 @@ süre: 2
 
 - **Scene** — sahneyi kurduğun ve nesneleri taşıdığın çalışma alanı.
 - **Game** — oyuncunun kameradan göreceği oyun görüntüsü.
-- **Hierarchy** — açık sahnedeki GameObject'lerin üst-alt ilişkili listesi.
-- **Inspector** — seçili nesnenin component ve ayarlarını gösteren panel.
-- **Project** — diskteki asset'leri gösteren proje alanı.
+- **Hierarchy** — açık sahnedeki nesnelerin (GameObject) listesi. İç içe nesneler girintili görünür.
+- **Inspector** — seçili nesnenin component'lerini ve ayarlarını gösteren panel.
+- **Project** — projedeki model, ses, script gibi dosyaların (asset) listesi.
 - **Console** — log, uyarı ve hataları gösteren panel; kırmızı hatada önce buraya bak.
 
 **Konuşmacı notu:**
@@ -47,9 +47,9 @@ süre: 2
 
 - GameObject, sahnedeki boş kaptır; davranışı component'lerden gelir.
 - Transform, her GameObject'te bulunan konum, dönüş ve ölçek bilgisidir.
-- Rigidbody fizik gövdesi ekler; Collider çarpışma şeklini tanımlar.
-- Script de bir component'tir; nesneye projeye özel davranış katar.
-- Bir nesnenin ne yaptığına Inspector'daki component listesine bakarak cevap ver.
+- Rigidbody nesneye fizik verir: düşer, itilir. Collider çarpışma şeklini tanımlar.
+- Kendi yazdığın script de bir component'tir. Nesneye oyununa özel davranış verir.
+- Bir nesne ne yapıyor diye merak edersen Inspector'daki component listesine bak.
 
 **Terimler**
 - **GameObject** — component'leri taşıyan temel sahne nesnesi.
@@ -65,12 +65,12 @@ Boş bir GameObject kendi başına hareket etmez, çarpışmaz ve görünmez. In
 tür: etkileşim
 süre: 4
 
-- `Awake`: nesne yüklenince kendi alanlarını bir kez hazırlar.
-- `OnEnable`: component her etkinleştiğinde olaylara abone olur.
-- `Start`: ilk `Update` öncesinde bir kez çalışır.
-- `FixedUpdate`: sabit aralıklarla fizik işlerini yürütür.
-- `Update`: her karede girdi ve genel oyun mantığını işler.
-- `LateUpdate`: bütün `Update` çağrılarından sonra, örneğin kamerayı takip ettirir.
+- `Awake`: nesne yüklenince bir kez çalışır. Kendi değişkenlerini hazırlar.
+- `OnEnable`: component her açıldığında çalışır. Olayları dinlemeye başlar.
+- `Start`: ilk `Update`'ten önce bir kez çalışır.
+- `FixedUpdate`: sabit aralıklarla çalışır. Fizik işleri buraya yazılır.
+- `Update`: her karede çalışır. Oyuncu girdisi ve oyun mantığı buraya yazılır.
+- `LateUpdate`: bütün `Update`'ler bittikten sonra çalışır. Kamerayı takip ettirmek için uygundur.
 
 **Terimler**
 - **MonoBehaviour** — bir C# script'inin GameObject'e component olarak takılmasını sağlayan taban sınıf.
@@ -89,19 +89,19 @@ süre: 3
 - `Health` yalnız canı tutar ve değişimi duyurur.
 - `DamageOnTouch` yalnız temas ettiği `Health` component'ine hasar verir.
 - `Door` yalnız açılma davranışını bilir.
-- UnityEvent, bağlantıyı Inspector'dan kurar; tasarımcı ve sanatçı değiştirebilir.
-- C# event, koddan abone olunan ve derleyicinin kontrol ettiği bağlantıdır.
-- `[SerializeField] private`, alanı Inspector'da gösterir ama başka script'lerin doğrudan değiştirmesini engeller.
-- Bu slayt, SOLID (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion; nesne yönelimli beş tasarım ilkesi) içindeki tek sorumluluk ilkesini uygular.
+- UnityEvent: bağlantıyı Inspector'dan kurarsın. Kod bilmeyen biri de değiştirebilir.
+- C# event: bağlantıyı kodla kurarsın. Hata varsa Unity derlerken yakalar.
+- `[SerializeField] private`: alanı Inspector'da gösterir. Başka script'ler ona doğrudan dokunamaz.
+- Bu slayt SOLID adlı tasarım ilkelerinden birini uygular: tek sorumluluk. Bir parçanın tek işi olur.
 
 **Terimler**
-- **SOLID** — nesne yönelimli tasarımın beş ilkesinin baş harfleri: S tek sorumluluk, O genişlemeye açık ama değişikliğe kapalı, L alt sınıf üst sınıfın yerine geçebilir, I küçük ve amaca özel arayüzler, D somut sınıfa değil soyutlamaya bağlanmak. Bu slaytın özü S'dir.
+- **SOLID** — yazılım tasarımında bilinen beş ilkenin baş harfleri. Bu slaytta yalnız ilki var: S, yani tek sorumluluk.
 - **Tek sorumluluk** — bir parçanın tek ve açık bir işi olması ilkesi.
 - **UnityEvent** — hangi fonksiyonun çağrılacağını Inspector'dan bağlayan olay türü.
-- **C# event** — dinleyicilerin kodla abone olduğu olay mekanizması.
+- **C# event** — bir script "öldüm" gibi bir haber yayınlar. İlgilenen script'ler bunu kodla dinler.
 - **SerializeField** — private alanı Inspector'da düzenlenebilir yapan etiket.
 
-**Vaka:** Oyuncu hareketi, can, skor, kapı ve ses tek dev script'te; küçük değişiklik her yeri bozuyor. → **Çözüm:** Davranışları tek sorumluluklu component'lere ayır, sonucu event ile duyur.
+**Vaka:** Oyuncu hareketi, can, skor, kapı ve ses tek dev script'te; küçük değişiklik her yeri bozuyor. → **Çözüm:** Her davranışı tek işli bir component'e ayır. Olup biteni event ile haber ver.
 
 **Konuşmacı notu:**
 Her component diğer bütün component'leri tanırsa ayırmış görünürüz ama bağımlılık aynı kalır. `Health`, kapının varlığını bilmek yerine “öldüm” olayını yayınlar. Sanatçı Inspector'dan kapıyı bu olaya bağlayabilir; kod-kod bağlantısında C# event kullanılabilir. Böylece aynı `Health` daha sonra düşmanda veya kırılabilir bir sandıkta da işe yarar. SOLID'in ayrıntısına girmeyeceğiz. Bu küçük component fikrinin sektörde bu adla da geçtiğini bilmeleri yeterli.
@@ -116,10 +116,10 @@ süre: 4
 - Basınç plakasıyla UnityEvent üzerinden `Door` aç.
 - `DamageOnTouch` ile canı azalt; `Collectible` ile `ScoreCounter` değerini artır.
 - Bir component'i devre dışı bırakıp nesnenin hangi yeteneği kaybettiğini sor.
-- `GetComponent` çağrısını her karede değil, başlangıçta bulup sakla.
+- `GetComponent` ile bulduğun component'i her karede arama. Başlangıçta bir kez bul, sakla.
 
 **Terimler**
-- **Input System** — klavye, fare ve gamepad girdilerini eylemler üzerinden yöneten Unity paketi.
+- **Input System** — klavye, fare ve gamepad girdilerini tek yerden yöneten Unity paketi. "Zıpla" eylemine hem tuş hem gamepad düğmesi bağlayabilirsin.
 - **GetComponent** — bir GameObject üzerindeki belirli component'i bulmaya yarayan çağrı.
 - **Trigger** — fiziksel engel olmak yerine içine giriş ve çıkışı olay olarak bildiren collider alanı.
 
@@ -133,7 +133,7 @@ süre: 4
 tür: anlatım
 süre: 2
 
-- Üç parça gerekir: sahnede Event System, kamerada Physics Raycaster, tıklanacak objede Collider.
+- Üç parça gerekir: sahnede Event System, kamerada Physics Raycaster (tıklanan objeyi ışınla bulur), tıklanacak objede Collider.
 - Event System için GameObject > UI > Event System yolunu izle.
 - Kodsuz yol için objeye Event Trigger ekle.
 - Add New Event Type > PointerClick > + yolunu izle, objeyi boş kutuya sürükle, fonksiyonu seç.
@@ -145,36 +145,34 @@ süre: 2
 - Aynı sistem uGUI ve UI Toolkit tıklamalarını da yönetir.
 - UI'ın üstüne tıklanınca tıklama arkadaki 3D objeye geçmez.
 - Üstüne gelme, çıkma, basma, bırakma ve sürükleme olayları da hazır gelir.
-- Event System, Physics Raycaster veya Collider eksikse uyarı çıkmaz; sistem sessizce çalışmaz.
-- Ekranı kaplayan boş bir UI kabı tıklamaları yutabilir.
+- Üç parçadan biri eksikse uyarı çıkmaz. Tıklama sessizce çalışmaz.
+- Ekranı kaplayan boş bir UI nesnesi tıklamaları kendine alır. Arkadaki obje tıklanmaz.
 
 **Terimler**
 - **Collider** — tıklanacak objede bulunması gereken bileşen.
 - **InputSystemUIInputModule** — Input System kullanan projede Event System'in kullanması gereken modül.
 
 **Konuşmacı notu:**
-Önce üç parçanın yerini göster. Ardından Event Trigger ile kodsuz kurulumu ve IPointerClickHandler ile kodlu yolu anlat. Input System modülünü kontrol et. UI tıklamalarının arkaya geçmediğini ve diğer olayların hazır geldiğini belirt. Son olarak eksik bileşenlerin sessizce çalışmadığını ve boş UI kabının tıklamaları yutabileceğini hatırlat.
+Önce üç parçanın yerini göster. Ardından Event Trigger ile kodsuz kurulumu ve IPointerClickHandler ile kodlu yolu anlat. Input System modülünü kontrol et. UI tıklamalarının arkaya geçmediğini ve diğer olayların hazır geldiğini belirt. Son olarak eksik bileşenlerin sessizce çalışmadığını ve boş UI nesnesinin tıklamaları alabileceğini hatırlat.
 
 ---
-## Kendi raycaster'ın ne zaman?
+## Kendi tıklama script'in ne zaman?
 tür: anlatım
 süre: 2
 
-- Bu projedeki ClickRaycaster, kamerada tek bileşendir.
-- Basılınca Physics.Raycast atar, vurulan objedeki IClickable'ı çağırır.
+- ClickRaycaster, bu projede kameraya takılan tek bir script'tir.
+- İnternette bulamazsın. Yalnız bu projede var.
+- Basılınca Physics.Raycast ile ışın atar. Işın bir objeye çarparsa o objedeki IClickable'ı çağırır.
 - Tek bileşen olduğu için unutulacak parça yoktur.
-- Sahne kodla kuruluyorsa kurulum sadedir.
-- Katman, mesafe ve ışın tipi üzerinde tam kontrol sağlar.
-- Kalın ışın için SphereCast seçilebilir.
-- Basılı tutma, çoklu dokunma ve oyuna özel filtre üzerinde tam kontrol sağlar.
-- Hazır sistem üstüne gelmeyi takip etmek için sürekli, özel script yalnız tıklama anında ışın atar.
-- Jam ölçeğinde bu fark önem taşımaz.
-- UI engellemesi yoktur; HUD butonuna basınca arkadaki obje de tetiklenebilir.
-- UI engellemesini elle çözmek gerekir.
-- Öğrenci ClickRaycaster'ı internette bulamaz; sınıf yalnız bu projeye özeldir.
-- Jamde hazır yolla başla, ihtiyaç doğarsa kendi script'ine geç.
+- Sahneyi kodla kuruyorsan kurulum da sade olur.
+- Katmanı, mesafeyi ve ışın tipini sen seçersin. Kalın ışın için SphereCast kullanabilirsin.
+- Basılı tutma, çoklu dokunma ve oyuna özel filtreleri de sen yönetirsin.
+- Hazır sistem (Event System), fare üstüne gelmeyi izlemek için sürekli ışın atar. Bu script yalnız tıklama anında atar. Jam ölçeğinde bu fark önemli değildir.
+- Bu script UI'ı engellemez. HUD butonuna basınca arkadaki obje de tetiklenebilir.
+- Bunu elle çözmen gerekir.
+- Jamde hazır yolla başla. İhtiyaç doğarsa kendi script'ine geç.
 - Demo projesi artık hazır yolu kullanıyor.
-- ClickRaycaster karşılaştırma için projede duruyor; sahnelerde kullanılmıyor.
+- ClickRaycaster karşılaştırma için projede duruyor. Sahnelerde kullanılmıyor.
 - 03_DOTween sahnesinde Hierarchy'deki EventSystem objesini ve kameradaki Physics Raycaster'ı göster; ardından ClickRaycaster koduna kısaca bak.
 
 **Terimler**
@@ -191,9 +189,9 @@ süre: 3
 
 - Prefab, tekrar kullanılan GameObject şablonudur.
 - Sahnedeki örnekler prefab'a bağlı instance'lardır.
-- Prefab değişince bağlı instance'lar ortak güncellemeyi alır.
-- Prefab override, tek bir instance üzerinde şablondan farklı bırakılan değerdir.
-- Prefab Variant, ana prefab'dan türeyip kendi kalıcı farklarını tutar.
+- Prefab'ı değiştirirsen bağlı bütün instance'lar güncellenir.
+- Override: tek bir instance'ta şablondan bilerek farklı bıraktığın değerdir.
+- Prefab Variant: ana prefab'dan türeyen prefab'dır. Yalnız farklarını saklar, gerisini ana prefab'dan alır.
 - Normal düşmandan kırmızı, hızlı bir variant üret; ortak davranışı ana prefab'da bırak.
 
 **Terimler**
@@ -211,17 +209,17 @@ Prefab yalnız kopyalama kolaylığı değildir; ortak değişikliğin tek kayna
 tür: anlatım
 süre: 3
 
-- Rig, modeli hareket ettiren iskelet ve bağlantılar bütünüdür.
-- Bone parçaları skeleton adlı üst-alt ilişkili iskeleti oluşturur.
-- Skinning, mesh köşelerini bone'lara bağlar.
-- Weight, her köşenin hangi bone'dan ne kadar etkileneceğini belirler.
-- Mixamo demosunda hedef akış: modeli yükle, işaretçileri yerleştir, animasyonu seç, Unity için indir.
+- Rig, bir 3D modeli oynatmak için içine koyduğun iskelettir.
+- Bone, iskeletin tek bir kemiğidir. Kemikler birbirine bağlanıp skeleton'u oluşturur.
+- Skinning, modelin yüzeyini (mesh) kemiklere bağlar. Kemik oynayınca yüzey de oynar.
+- Weight, yüzeydeki her köşenin hangi kemikten ne kadar etkileneceğini belirler.
+- Mixamo demosunda şunu yapacağız: modeli yükle, iskelet noktalarını yerleştir, animasyonu seç, Unity için indir.
 
 **Terimler**
-- **rig** — bir modeli hareket ettiren iskelet ve bağlantılar bütünü.
-- **bone** — iskeletin hareket ettirilen parçası.
-- **skinning** — mesh köşelerini iskelete bağlama işlemi.
-- **weight** — bir mesh köşesinin bone'lardan etkilenme oranı.
+- **rig** — bir modeli oynatmak için içine konan iskelet ve bağlantılar.
+- **bone** — iskeletin tek bir kemiği.
+- **skinning** — modelin yüzeyini (mesh) iskelete bağlama işlemi.
+- **weight** — yüzeydeki bir köşenin her kemikten ne kadar etkilendiğini gösteren oran.
 
 **Konuşmacı notu:**
 Rig'i kuklanın içindeki iskelet gibi göster. Weight bozuksa dirsek ve diz çevresinin ezilebileceğini anlat. Dersten önce Mixamo'yu dene. Olmazsa demo projedeki hazır rigli karaktere geç.
@@ -233,12 +231,12 @@ süre: 3
 
 | Seçim | Nerede kullanılır? | Sonuç |
 |---|---|---|
-| Humanoid | İki kolu, iki bacağı ve başı olan karakter | Avatar üzerinden retargeting yapar |
-| Generic | Hayvan, araç, nesne veya farklı iskelet | Kendi bone hiyerarşisini kullanır |
+| Humanoid | İki kolu, iki bacağı ve başı olan karakter | Animasyonu başka insansı karaktere aktarabilirsin (retargeting) |
+| Generic | Hayvan, araç, nesne veya farklı iskelet | Modelin kendi kemik yapısını olduğu gibi kullanır |
 
-- Modeli seçip `Import Settings > Rig > Animation Type` alanından türü belirle.
-- Avatar, Unity'nin animasyon ile model iskeleti arasında kurduğu eşlemedir.
-- Retargeting, aynı animasyonu farklı insansı karakterlerde yeniden kullanır.
+- Modeli seç. `Import Settings > Rig > Animation Type` alanından türü belirle.
+- Avatar: Unity'nin animasyondaki kemiklerle modelin kemiklerini eşleştirdiği tablodur.
+- Retargeting: bir karakter için yapılmış animasyonu başka bir insansı karakterde de oynatmaktır.
 
 **Terimler**
 - **Avatar** — Unity'nin animasyon sistemi için oluşturduğu iskelet eşlemesi.
@@ -256,7 +254,8 @@ süre: 4
 - Record'u aç, zaman çizgisinde bir ana git ve Rotation değerini değiştir.
 - Unity o anda bir keyframe oluşturur.
 - Dopesheet zamanlamayı, Curves ise değişimin hızını ve yumuşaklığını gösterir.
-- İlk Animation Clip oluşturulduğunda oluşan Animator ile clip geçişlerini yöneten Animator Controller'ı kontrol et.
+- İlk Animation Clip'i (kaydettiğin animasyon dosyası) oluşturunca Unity bir Animator component'i ve bir Animator Controller da oluşturur.
+- Controller, clip'ler arasındaki geçişleri yönetir. İkisini de kontrol et.
 - Küpü bir tur döndür ve clip'i döngüde oynat.
 
 **Terimler**
@@ -276,7 +275,7 @@ süre: 3
 - Yürüyüşte ayak yere değdiği kareye adım sesi ekle.
 - Çekiç temas ettiği karede ses, parçacık ve kamera sarsıntısı başlat.
 - Event işaretçisini zaman çizgisinde doğru kareye yerleştir.
-- Fonksiyonu taşıyan script, Animator'ın bağlı olduğu GameObject'te olmalıdır.
+- Çağrılacak fonksiyon, Animator component'inin bulunduğu GameObject'teki bir script'te olmalıdır.
 
 **Terimler**
 - **Animation Event** — Animation Clip içinden belirli anda fonksiyon çağıran işaretçi.
@@ -289,18 +288,18 @@ Event'i görsel hareket ile oyun tepkisini eşleştirmek için kullan. Çekiç d
 tür: anlatım
 süre: 3
 
-- Animator Controller, karakterin state'lerini ve aralarındaki transition'ları yönetir.
+- Animator Controller, karakterin state'lerini (Idle, Walk gibi durumlar) ve aralarındaki transition'ları (geçişler) yönetir.
 - Parameter, oyun kodundan gelen `Speed` gibi bir değeri Animator'a taşır.
-- Karışım süresi olmayan transition, animasyonu bir anda değiştirir.
-- Blend Tree, animasyonları Parameter değerine göre farklı ağırlıklarla karıştırır.
-- 1D tek ekseni, 2D iki ekseni kullanır.
-- Jamde 1D yürüme ve koşmayı, 2D ise hareket yönlerini karıştırabilir.
+- Transition'ın geçiş süresi yoksa animasyon bir anda değişir.
+- Blend Tree birkaç animasyonu karıştırır. Karışım oranını Parameter değeri belirler.
+- 1D tek Parameter kullanır. 2D iki Parameter kullanır.
+- Jamde 1D ile yürüme ve koşmayı karıştırırsın. 2D ile ileri, geri, sağ ve sol hareketini karıştırırsın.
 
 **Terimler**
 - **Animator Controller** — state, transition ve Parameter akışını yöneten asset.
 - **Parameter** — Animator davranışını oyun verisiyle kontrol eden değer.
 - **Blend Tree** — birden çok animasyonu Parameter değerine göre karıştıran yapı.
-- **Threshold** — her animasyonun karışımdaki konumunu belirleyen eşik.
+- **Threshold** — her animasyonun, Parameter'ın hangi değerinde tam etkili olacağını belirleyen değer.
 
 **Konuşmacı notu:**
 Threshold değerlerinin Idle, Walk ve Run ağırlıklarını nasıl etkilediğini göster. Damping ile `Speed` değişimini yumuşat. 1D ve 2D yapıyı tek örnekle ayır. Compute Thresholds davranışını dersten önce editörde dene. Öğrenci sorarsa, script’in kurduğu Locomotion’un gizleme bayrağı kapalı olduğundan Project’te controller’ın oku altında göründüğünü söyle. Elle eklenen Blend Tree, state ve transition’lar gibi gizlidir; arayüzde görünürlük ayarı yoktur. Çalışma farkı yoktur; görünen blend tree’yi başka state’in Motion alanına sürükleyebilirsin.
@@ -329,16 +328,16 @@ tür: vaka
 süre: 2
 
 - Scene, menü ya da bölüm gibi GameObject düzenini tutan dosyadır.
-- Aynı scene dosyasını iki kişi değiştirirse Git birleştirmesi zorlaşabilir.
-- İşi prefab'lara böl; kişileri farklı prefab veya sahnelere ayır.
-- Sık kaydet, küçük değişiklikleri düzenli paylaş.
+- İki kişi aynı scene dosyasını değiştirirse Git ikisini birleştiremeyebilir. Buna çatışma denir.
+- İşi prefab'lara böl. Kişileri farklı prefab'lara veya sahnelere ayır.
+- Küçük değişiklikleri sık commit'le ve sık paylaş.
 - Menü, oynanış ve test alanlarını ayrı scene'lerde tutmak çatışmayı azaltır.
 
 **Terimler**
 - **Scene** — oyunun belirli bir bölümündeki GameObject düzenini saklayan dosya.
 - **Git çatışması** — iki değişikliğin aynı dosyanın aynı bölümünde otomatik birleşememesi.
 
-**Vaka:** İki kişi aynı sahneyi düzenliyor; akşam değişiklikler Git'te çakışıyor. → **Çözüm:** Sorumluluğu prefab ve ayrı scene dosyalarına böl, aynı dosyada eşzamanlı çalışmayı azalt.
+**Vaka:** İki kişi aynı sahneyi düzenliyor; akşam değişiklikler Git'te çakışıyor. → **Çözüm:** İşi prefab'lara ve ayrı scene dosyalarına böl. Aynı dosyada aynı anda çalışma.
 
 **Konuşmacı notu:**
 Unity scene dosyası ekipte ortak bir darboğaz olabilir. Çözüm, hiç kimsenin scene'e dokunmaması değil; işi daha küçük asset'lere bölmektir. Sanatçı bir prefab üzerinde, programcı başka bir prefab veya test scene'i üzerinde çalışabilir. Sabah kimin hangi dosyaya sahip olduğunu söylemek, akşam zor bir birleştirmeden daha ucuzdur.
@@ -349,11 +348,11 @@ tür: anlatım
 süre: 3
 
 - Asset, Project penceresindeki model, doku, ses, prefab, script ve benzeri her dosyadır.
-- ScriptableObject, sahnede durmadan veri taşıyan özel bir asset türüdür.
-- Silah değerleri, bölüm ayarları veya ortak oyun durumu için kullanılabilir.
-- `.meta`, asset'in GUID (Globally Unique Identifier, küresel benzersiz kimlik) değerini ve import ayarlarını taşır.
-- Asset'i Unity dışından taşıma ya da `.meta` dosyasını Git dışında bırakma.
-- GUID koparsa scene ve prefab referansları kaybolabilir.
+- ScriptableObject, sahnede nesne olmadan proje klasöründe duran bir veri dosyasıdır.
+- Silah değerleri, bölüm ayarları veya ortak oyun durumu için kullanabilirsin.
+- `.meta`, her asset'in yanında Unity'nin oluşturduğu dosyadır. İçinde asset'in kimlik numarası (GUID) ve import ayarları durur.
+- Asset'i dosya gezgininden taşıma. Unity içinden taşı. `.meta` dosyalarını da Git'e ekle.
+- Asset ile `.meta` ayrılırsa scene ve prefab'daki bağlantılar kopabilir.
 
 **Terimler**
 - **GUID** — Unity'nin bir asset'i yolu değişse bile tanımak için kullandığı benzersiz kimlik.
@@ -372,11 +371,11 @@ süre: 2
 |---|---|---|
 | Unity Registry | Unity'nin resmi paketleri | Package Manager içinden |
 | Asset Store | Unity ve üçüncü taraf asset'ler | My Assets üzerinden |
-| OpenUPM / Git URL (Uniform Resource Locator, web adresi) | Kayıt dışı topluluk paketleri | `+` menüsünden adresle |
+| OpenUPM / Git adresi | Unity Registry'de olmayan topluluk paketleri | `+` menüsünden adresle |
 
 - Package Manager, projedeki paketleri eklediğin, kaldırdığın ve incelediğin penceredir.
 - Kaynağı bilmediğin paketi jam ortasında projeye ekleme.
-- Paket sürümünü ve render pipeline uyumunu başlamadan kontrol et.
+- Paketin sürümünü ve render pipeline (çizim hattı) uyumunu başlamadan kontrol et.
 
 **Terimler**
 - **Package Manager** — Unity paketlerini yöneten editör penceresi.
@@ -399,7 +398,7 @@ süre: 2
 | HDRP (High Definition Render Pipeline, yüksek çözünürlüklü görüntü oluşturma hattı) | Yüksek görsel kaliteyi hedefleyen daha ağır hat | Jam kapsamı dışında |
 
 - Render pipeline, sahnenin ekrana nasıl çizileceğini belirler.
-- Farklı pipeline için hazırlanmış material ve shader'lar doğrudan uyumlu olmayabilir.
+- Başka pipeline için yapılmış material (yüzey görünümü) ve shader'lar (çizim programları) bu projede çalışmayabilir.
 
 **Terimler**
 - **Render pipeline** — sahnedeki veriyi ekrandaki kareye dönüştüren çizim sistemi.
@@ -416,9 +415,9 @@ tür: vaka
 süre: 3
 
 - Play Mode, oyunu editör içinde çalıştırdığın deneme durumudur.
-- Play sırasında scene ve Inspector değerlerinde yaptığın değişiklikler durunca geri alınır.
-- Deneme için değer değiştir; doğru değeri not al ve Play sonrasında uygula.
-- Editörün Play Mode renk tonunu belirgin yaparak durumu görünür kıl.
+- Play sırasında sahnede ve Inspector'da yaptığın değişiklikler, Stop'a basınca silinir.
+- Denemek için değeri değiştir. Doğru değeri not al ve Stop'tan sonra uygula.
+- Editörde Play Mode rengini belirgin yap. Play'de olduğunu hemen görürsün.
 - Kalıcı düzenleme yapmadan önce Play düğmesinin açık olup olmadığını kontrol et.
 
 **Terimler**
@@ -436,15 +435,15 @@ Bu tuzağı yalnız anlatma; hızı değiştirip Stop'a basarak canlı göster. 
 - **Animation Event** — Animation Clip içinden belirli anda fonksiyon çağıran işaretçi.
 - **Animator Controller** — Animation Clip'ler arasındaki durumları ve geçişleri yöneten asset.
 - **Avatar** — Unity'nin animasyon sistemi için oluşturduğu iskelet eşlemesi.
-- **bone** — iskeletin hareket ettirilen parçası.
+- **bone** — iskeletin tek bir kemiği.
 - **Curves** — animasyon değerlerinin zaman içindeki değişimini eğri olarak gösteren görünüm.
 - **Dopesheet** — keyframe'leri zaman satırlarında gösteren görünüm.
-- **Generic** — kendi bone hiyerarşisini kullanan Unity animasyon türü.
+- **Generic** — modelin kendi kemik yapısını olduğu gibi kullanan Unity animasyon türü.
 - **Humanoid** — insansı iskeleti Avatar üzerinden eşleyen Unity animasyon türü.
 - **keyframe** — bir özelliğin belirli andaki değerini saklayan anahtar kare.
 - **retargeting** — bir animasyonu başka bir uyumlu karaktere aktarma işlemi.
-- **rig** — bir modeli hareket ettiren iskelet ve bağlantılar bütünü.
-- **skeleton** — bone'ların üst-alt ilişkili iskelet yapısı.
-- **skinning** — mesh köşelerini iskelete bağlama işlemi.
-- **SOLID** — nesne yönelimli tasarımın beş ilkesinin baş harfleri; bu slaytta S, yani tek sorumluluk öne çıkar.
-- **weight** — bir mesh köşesinin bone'lardan etkilenme oranı.
+- **rig** — bir modeli oynatmak için içine konan iskelet ve bağlantılar.
+- **skeleton** — birbirine bağlı bone'lardan oluşan iskelet yapısı.
+- **skinning** — modelin yüzeyini (mesh) iskelete bağlama işlemi.
+- **SOLID** — yazılım tasarımında bilinen beş ilkenin baş harfleri; bu slaytta yalnız S, yani tek sorumluluk var.
+- **weight** — yüzeydeki bir köşenin her kemikten ne kadar etkilendiğini gösteren oran.

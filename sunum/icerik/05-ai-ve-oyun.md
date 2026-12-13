@@ -24,10 +24,10 @@ süre: 3
 | Kod yardımında kullanan | %47 |
 | Prototiplemede kullanan | %35 |
 
-- GDC anketine 2.300'den fazla sektör profesyoneli katıldı.
+- GDC (oyun geliştiricileri konferansı) anketine 2.300'den fazla oyun profesyoneli katıldı.
 - AI en çok araştırma, fikir, kod taslağı ve prototipte kullanılıyor.
-- Nihai sanat, anlatı, karakter sesi ve ham çeviri daha çok direnç görüyor.
-- Kullanım oranı; memnuniyet, güven veya kalite anlamına gelmez.
+- Oyunda kalacak son sanat, hikâye, karakter sesi ve ham çeviri için AI'a daha çok karşı çıkılıyor.
+- Çok kullanılması, iyi çalıştığı ya da güvenildiği anlamına gelmez.
 
 **Terimler**
 - **üretken AI** — metin, görsel, ses veya kod üreten yapay zekâ sistemi.
@@ -45,7 +45,7 @@ ek: evet
 - Görsel ve teknik sanat çalışanlarının %64'ü olumsuz etki bildirdi.
 - Tasarım ve anlatıda bu oran %63, programlamada %59 oldu.
 - Araştırma ve fikir üretimi, %81 ile en yaygın görevdi.
-- Oranlar farklı görevleri ve kaygıları gösterir; kaliteyi ölçmez.
+- Bu oranlar kullanımı ve kaygıyı gösterir. AI'ın ne kadar iyi olduğunu göstermez.
 
 **Konuşmacı notu:**
 Bu slayt ana tablodaki oranların ayrıntısıdır. Olumsuz görüş tek bir nedene bağlanamaz. İş kaygısı, telif, kalite ve sanat emeği birlikte etkili olabilir. Anketi şirket yasağı listesi gibi sunma.
@@ -56,8 +56,8 @@ tür: trafik-isigi
 süre: 2
 
 - **Yeşil — Rahat kullan:** Hızlı dene, sonra ekibin kararını ver. Fikir listesi, geçici prototip görseli, kod taslağı.
-- **Sarı — Kontrol ederek kullan:** Oyuncu görecekse insan kontrolü ve açık beyan gerekir. Arayüz çevirisi, mağaza görseli, yayınlanacak ses efekti.
-- **Kırmızı — Kullanma:** Hak, rıza veya jam kuralı açık değilse başka yol seç. İzinsiz ses klonu, eser veya stil kopyası, kural dışı asset.
+- **Sarı — Kontrol ederek kullan:** Oyuncu görecekse bir insan kontrol etsin. AI kullandığını açıkça söyle. Arayüz çevirisi, mağaza görseli, yayınlanacak ses efekti.
+- **Kırmızı — Kullanma:** Hak, sahibinin izni ya da jam kuralı belli değilse başka yol seç. Birinin sesini izinsiz taklit etmek, bir eseri ya da sanatçı stilini kopyalamak, kural dışı asset.
 
 **Konuşmacı notu:**
 Renk, aracı değil kullanım bağlamını gösterir. Aynı görsel prototipte yeşil, mağaza sayfasında sarı olabilir. Yayından önce hak, kural, topluluk ve kaliteyi kontrol et. Ücretsiz plan ticari kullanım hakkı vermeyebilir. Jam kuralları etkinlikten etkinliğe değişir.
@@ -68,7 +68,7 @@ tür: kontrol-listesi
 süre: 1
 ek: evet
 
-- **Hak:** Lisans, ticari kullanım ve rıza açık mı? Üretim kaydını ve kullandığın aracın koşullarını sakla.
+- **Hak:** Lisans, ticari kullanım ve sahibinin izni belli mi? Neyi nasıl ürettiğini ve aracın koşullarını kaydet.
 - **Kural:** Jam ve yayın platformu bu kullanıma izin veriyor mu?
 - **Topluluk:** Kullanımı oyuncuya açıkça anlatabilir misin?
 - **Kalite:** Çıktıyı oyunda bir insan test etti mi?
@@ -89,8 +89,8 @@ süre: 2
 | Ses ve müzik taslağı | ElevenLabs veya Suno | Kendi kayıt veya lisanslı paket |
 | Kod taslağı ve hata arama | Kod asistanı | Dokümantasyon ve küçük manuel çözüm |
 
-- Başlamadan önce kota, lisans ve dışa aktarma biçimini dene.
-- Araç kapanırsa üretimi sürdürecek bir yedek tut.
+- Başlamadan önce kotayı (kullanım limiti), lisansı ve dosya çıktı biçimini kontrol et.
+- Araç çalışmazsa işi sürdürecek bir yedek yol tut.
 
 **Terimler**
 - **asset** — oyunda kullanılan görsel, ses, model veya başka üretim parçası.

@@ -16,12 +16,12 @@ Bu bölümde fikirden çalışan build'e giden yolu sadeleştireceğiz. Amaç, k
 tür: kontrol-listesi
 süre: 3
 
-- İlk günlerde tek cümlelik oyun fikri ve core loop üzerinde anlaş.
+- İlk günlerde oyunu tek cümleyle yaz. Core loop'u, yani oyuncunun tekrar eden ana eylemini belirle.
 - MVP'yi yaz: oyun sayılmak için kesin gereken en küçük parça.
-- Scope'u ders programı, ekip zamanı ve becerisiyle sınırla.
-- Programcı, sanatçı ve ses sorumluluklarını görünür kıl.
-- İlk oynanabilir sürümü erken çıkar; son günleri build ve teste ayır.
-- Yeni fikir gelince “çekirdeği güçlendiriyor mu?” diye sor.
+- Scope'u ders programına, ekip zamanına ve becerilerine göre küçült.
+- Kimin kodu, kimin sanatı, kimin sesi yaptığını herkes bilsin.
+- İlk oynanabilir sürümü erken çıkar. Son günleri build ve teste ayır.
+- Yeni fikir gelince sor: “Ana döngüyü güçlendiriyor mu?”
 
 **Terimler**
 - **Core loop** — oyuncunun oyun boyunca tekrar ettiği ana eylem döngüsü.
@@ -42,8 +42,8 @@ süre: 2
 - **Greybox** — sanat üretmeden önce basit şekillerle kurulan oynanabilir bölüm taslağı.
 - **Placeholder** — son içerik hazır olana kadar kullanılan geçici görsel, ses ya da model.
 - **Asset** — projedeki model, doku, ses, script veya prefab gibi dosya.
-- **Game feel** — girdilerin hareket, görüntü ve ses yoluyla oyuncuda oluşturduğu his.
-- **Juice** — temel mekaniği daha okunur ve tatmin edici yapan geri bildirim katmanları.
+- **Game feel** — oyuncu tuşa bastığında hareket, görüntü ve sesle aldığı his.
+- **Juice** — oyunu canlı hissettiren küçük geri bildirimler. Örnek: parçacık, ses, ekran sarsıntısı.
 - **Polish** — çalışan oyunun sunumunu ve ayrıntılarını iyileştiren son düzenlemeler.
 
 **Konuşmacı notu:**
@@ -57,7 +57,7 @@ süre: 2
 **Terimler**
 - **Prefab** — tekrar kullanılmak üzere kaydedilmiş GameObject şablonu.
 - **Build** — projenin Windows ya da Web gibi çalıştırılabilir çıktısı.
-- **Pipeline** — asset üretimi, projeye alma, kullanma ve çıktı alma adımlarının bütünü.
+- **Pipeline** — asset'in üretilmesinden Unity'ye alınmasına, oyunda kullanılmasına ve build'e girmesine kadar giden adımlar.
 - **Postmortem** — proje bittikten sonra neyin iyi ve kötü gittiğini inceleyen değerlendirme.
 - **Iteration** — dene, gözle, değiştir ve yeniden dene döngüsü.
 - **Prototype** — bir fikrin işe yarayıp yaramadığını hızlıca sınayan erken sürüm.
@@ -70,12 +70,12 @@ Bu kelimeler farklı disiplinlerin kısa yoldan anlaşmasını sağlar. “Model
 tür: vaka
 süre: 3
 
-- Rebound, Unity ile yaklaşık iki haftada yapılmış cozy bir kitap temizleme ve onarma oyunudur.
-- Beş kişilik ekipte tek programcı vardır; fontlar dışındaki asset'ler jam sırasında üretilmiştir.
+- Rebound, Unity ile yaklaşık iki haftada yapılmış rahatlatıcı (cozy) bir oyundur. Oyuncu kitap temizler ve onarır.
+- Ekipte beş kişi var, tek programcı var. Fontlar dışındaki asset'leri jam sırasında üretmişler.
 - Core loop: temizle, onar ve ortaya çıkan kitabı teslim et.
-- Kağıt prototipte yapışkan notlar buton, basit nesneler araç olarak kullanılmıştır.
-- DOTween, Cinemachine, ScriptableObject, özel shader ve özel post-process geçiş sistemi kesin olarak kullanılmıştır.
-- UI Toolkit, Shader Graph, URP ve Input System kullanımı doğrulanmamıştır.
+- Önce kağıt prototip yapmışlar. Yapışkan notlar buton, basit nesneler araç olmuş.
+- Bunları kullandıkları kesin: DOTween, Cinemachine, ScriptableObject, özel shader ve özel post-process geçiş sistemi.
+- UI Toolkit, Shader Graph, URP ve Input System kullandıkları doğrulanmadı.
 
 **Terimler**
 - **Cozy** — baskıdan çok rahatlık ve sakinlik hissini öne çıkaran oyun yaklaşımı.
@@ -107,13 +107,13 @@ tür: kontrol-listesi
 süre: 3
 ek: evet
 
-- **Neo-retro (PSX):** Düşük çözünürlüklü Render Texture kullan; vertex jitter ve Point filtre ekle.
+- **Neo-retro (PSX):** Düşük çözünürlüklü Render Texture kullan. Köşelere titreme (vertex jitter) ve Point filtre (dokuyu bulanıklaştırmaz) ekle.
 - **Voxel art:** Modeli MagicaVoxel'de üret; mesh ya da `.vox` olarak Unity'ye al.
-- **Cel shaded:** Toon ramp ile sert ışık bantları kur; outline ekle.
+- **Cel shaded:** Toon ramp (ışığı sert basamaklara bölen renk şeridi) ile ışık bantları kur. Kenar çizgisi (outline) ekle.
 - **Pixel art:** Pixel Perfect Camera kullan; dokuları Point filtre ile içe aktar.
-- **Low poly:** Modelde flat shading kullan; poligon sayısını düşük tut.
-- **Hand drawn:** Kare kare çizimleri sprite atlasına al; Animator ile oynat.
-- **1-bit:** Tam ekran shader ile görüntüyü iki renge eşle; dithering ekle.
+- **Low poly:** Modelde flat shading (her yüz tek renk) kullan. Poligon sayısını düşük tut.
+- **Hand drawn:** Kare kare çizimleri sprite atlasına (tek büyük görsele) al. Animator ile oynat.
+- **1-bit:** Tam ekran shader ile görüntüyü iki renge çevir. Dithering (noktalı gölgeleme) ekle.
 
 **Konuşmacı notu:**
 Stil, tek bir hazır efekt değildir. Model, doku, ışık ve kamera aynı hedefe hizmet eder. Önce küçük bir sahnede görünümü sınayın. Sonra aynı kuralları bütün asset'lere uygulayın.

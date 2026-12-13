@@ -42,7 +42,7 @@ süre: 1
 
 **Terimler**
 - **tool use** — modelin dışarıdaki bir işlevi seçip çağırması.
-- **MCP** — AI istemcisini dış araçlara bağlayan protokol.
+- **MCP** — AI'ı Blender veya Unity gibi bir programa bağlayan ortak köprü. AI programın araçlarını çağırır.
 - **AI istemcisi** — modeli ve bağlı araçları kullandığın uygulama.
 
 **Konuşmacı notu:**
@@ -184,7 +184,12 @@ ek: evet
 - **IDE** — kod yazma ve geliştirme araçlarını birleştiren ortam.
 - **kapalı model** — ağırlıkları yayımlanmayan ve servis üzerinden sunulan model.
 - **LLM** — metni işleyen ve üreten model.
-- **MCP** — AI istemcisini dış araçlara bağlayan protokol.
+- **MCP** — AI'ı Blender veya Unity gibi bir programa bağlayan ortak köprü. AI programın araçlarını çağırır.
+- **computer use** — AI'ın ekran, fare ve klavye üzerinden bilgisayar kullanması.
+- **çok ajanlı sistem** — farklı rollerdeki ajanların ortak hedef için çalıştığı düzen.
+- **tile** — 2D harita kurarken tekrar kullanılan küçük görsel.
+- **ses klonlama** — bir kişinin ses özelliklerini taklit eden sentetik ses üretimi.
+- **fragman** — oyunu kısa görüntülerle tanıtan video.
 - **model ailesi** — ortak yaklaşımı paylaşan modeller grubu.
 - **tool use** — modelin tanımlı bir dış aracı çağırması.
 - **workflow** — işin adımlarını ve kontrollerini belirleyen akış.
